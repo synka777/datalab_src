@@ -12,7 +12,8 @@ services:
       OMP_PWD: ${OMP_PWD:?à définir dans .env}
     volumes:
       - oracle-data:/opt/oracle/oradata
-      - ./oracle/setup:/opt/oracle/scripts/setup:ro
+      - ./oracle/setup:/opt/oracle/scripts/setup:ro   # .sh lancés à la création de la base
+      - ./oracle/sql:/opt/oracle/scripts/sql:ro       # .sql appelés par ces .sh, jamais lancés seuls
     networks:
       - data_lab
 
