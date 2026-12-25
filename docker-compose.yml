@@ -1,0 +1,24 @@
+name: data_lab
+
+services:
+  oracle-source:
+    image: container-registry.oracle.com/database/free:23.26.3.0  # 23.26.4.0 peut ignorer les scripts de setup
+    restart: unless-stopped
+    stop_grace_period: 2m          # laisse à Oracle le temps de s'arrêter proprement
+    ports:
+      - "127.0.0.1:1521:1521"      # accessible depuis cette machine uniquement
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD:?à définir dans .env}
+      OMP_PWD: ${OMP_PWD:?à définir dans .env}
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./oracle/setup:/opt/oracle/scripts/setup:ro
+    networks:
+      - data_lab
+
+networks:
+  data_lab:
+    name: data_lab                   # nom fixe, pour qu'un autre fichier compose puisse s'y brancher
+
+volumes:
+  oracle-data:
