@@ -17,6 +17,18 @@ services:
     networks:
       - data_lab
 
+  api-source:
+    build: ./api_source
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8001:8000"      # 8000 reste libre pour l'API de mise à disposition
+    environment:
+      API_SOURCE_KEY: ${API_SOURCE_KEY:?à définir dans .env}
+    volumes:
+      - ./omp_datagen/output/api:/data:ro
+    networks:
+      - data_lab
+
 networks:
   data_lab:
     name: data_lab                   # nom fixe, pour qu'un autre fichier compose puisse s'y brancher

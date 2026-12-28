@@ -80,9 +80,25 @@ docker compose exec oracle-source sqlplus omp@//localhost:1521/FREEPDB1 @/opt/or
 
 `FREEPDB1` est la base enfichable (PDB) où l'on travaille, contenue dans la base conteneur `FREE` (CDB). Il s'utilise comme nom de service, pas comme SID.
 
+## API source (JSON)
+
+Simule le service web que le script d'extraction interroge. Elle sert les fichiers de `omp_datagen/output/api/`, qui doivent exister avant le démarrage, et `API_SOURCE_KEY` doit être renseignée dans `.env`.
+
+```bash
+docker compose up -d --build api-source
+curl -H "X-API-Key: <clé>" http://localhost:8001/indice_gazole
+```
+
+| Point d'accès | Contenu |
+|---|---|
+| `GET /indice_gazole` | indice gazole mensuel |
+| `GET /voya_pb/{annee}/{mois}?page=1` | problèmes voyage du mois, paginés (`next` donne la page suivante) |
+
+Sans clé ou avec une mauvaise clé : `401`. Mois ou page sans données : `404`. Documentation OpenAPI : http://localhost:8001/docs. Depuis un conteneur du réseau `data_lab` : `http://api-source:8000`.
+
 ## Choix techniques
 
-- **Image officielle Oracle**, utilisée sans modification : aucun `Dockerfile` nécessaire.
+- **Image officielle Oracle**, utilisée sans modification, sans `Dockerfile` (seule l'API source en a un).
 - **Tag figé `23.26.3.0`** : environnement reproductible. Avec la 23.26.4.0, les scripts de `setup` peuvent ne pas s'exécuter ([signalement](https://github.com/oracle/docker-images/issues/3161)).
 - **Port lié à `127.0.0.1`** : la base n'est pas exposée sur le réseau local.
 
