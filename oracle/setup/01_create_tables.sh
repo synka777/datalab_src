@@ -1,5 +1,5 @@
 #!/bin/bash
-# Crée les 35 tables dans le schéma OMP (après 00_create_omp.sh).
+# Crée les 12 tables dans le schéma OMP (après 00_create_omp.sh).
 # Pas de "set -e" ni de "exit" : l'image peut charger ce fichier avec "source".
 
 # Connexion en SYSDBA (aucun mot de passe à passer), puis CURRENT_SCHEMA = OMP

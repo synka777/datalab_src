@@ -14,7 +14,7 @@ Base Oracle AI Database Free dans Docker, utilisée comme source du projet. L'ut
 | `docker-compose.yml` | service `oracle-source`, réseau `data_lab`, volume de données |
 | `oracle/setup/00_create_omp.sh` | crée l'utilisateur `OMP` dans `FREEPDB1` |
 | `oracle/setup/01_create_tables.sh` | crée les tables dans le schéma `OMP` |
-| `oracle/sql/01_create_tables_oracle.sql` | définition des 35 tables |
+| `oracle/sql/01_create_tables_oracle.sql` | définition des 12 tables utilisées |
 | `oracle/sql/02_foreign_keys_oracle.sql` | clés étrangères, à passer après le chargement |
 | `.env.example` | modèle des variables à renseigner |
 | `.env` | mots de passe réels, exclu de Git |
@@ -61,7 +61,7 @@ docker compose exec oracle-source bash /opt/oracle/scripts/setup/01_create_table
 docker compose exec oracle-source sqlplus omp@//localhost:1521/FREEPDB1
 ```
 
-Saisir `OMP_PWD`, puis `SELECT USER FROM dual;` doit répondre `OMP` et `SELECT COUNT(*) FROM user_tables;` doit répondre `35`.
+Saisir `OMP_PWD`, puis `SELECT USER FROM dual;` doit répondre `OMP` et `SELECT COUNT(*) FROM user_tables;` doit répondre `12`.
 
 ### 5. Clés étrangères (après le chargement des données)
 
