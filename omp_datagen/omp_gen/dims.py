@@ -82,22 +82,15 @@ PRODUITS = {"BPE": ["BETON C20/25", "BETON C25/30", "BETON C30/37", "BETON FIBRE
 PRESTATIONS = [("TL", "TRANSPORT COMPLET"), ("TP", "TRANSPORT PARTIEL"), ("NAV", "NAVETTE"),
                ("MAN", "MANUTENTION"), ("ATT", "ATTENTE FACTUREE"), ("POMP", "POMPAGE"), ("URG", "LIVRAISON URGENTE")]
 
-LSTV = {  # PREF -> [(MOTCLE, LIB)]
-    "DASH": [("CREE", "CREE"), ("PLANIF", "PLANIFIE"), ("ENCOURS", "EN COURS"), ("LIVRE", "LIVRE"),
-             ("CLOT", "CLOTURE"), ("ANNUL", "ANNULE")],
-    "VOYA_PB": [("RETARD", "RETARD CHAUFFEUR"), ("PANNE", "PANNE VEHICULE"), ("ACCES", "ACCES CHANTIER IMPOSSIBLE"),
-                ("REFUS", "REFUS CLIENT"), ("DOC", "DOCUMENT MANQUANT"), ("QTE", "ECART DE QUANTITE")],
-    "LITIGE_DECL": [("CLIENT", "DECLARE PAR CLIENT"), ("COND", "DECLARE PAR CONDUCTEUR"), ("EXPL", "DECLARE PAR EXPLOITATION")],
-    "LITIGE_RESP": [("SATM", "RESPONSABILITE INTERNE"), ("AFF", "RESPONSABILITE AFFRETE"), ("CLI", "RESPONSABILITE CLIENT")],
-    "STATUT_PERSO": [("OUVERT", "OUVERT"), ("ATTENTE", "EN ATTENTE"), ("CLOS", "CLOS")],
-    "PARC_TYPEVEHL": [("TRACT", "TRACTEUR"), ("PORTEUR", "PORTEUR"), ("SEMI", "SEMI-REMORQUE"), ("CIT", "CITERNE")],
-    "BAPAFRT": [("ATT", "EN ATTENTE BAP"), ("OK", "BON A PAYER"), ("REF", "REFUSE")],
+LSTV = {  # PREF -> [MOTCLE] : listes de codes internes, les identifiants vont de 100 à 111
+    "DASH": ["CREE", "PLANIF", "ENCOURS", "LIVRE", "CLOT", "ANNUL"],
+    "VOYA_PB": ["RETARD", "PANNE", "ACCES", "REFUS", "DOC", "QTE"],
 }
 
-
-def random_license_plate(random_generator):
-    letters = "ABCDEFGHJKLMNPQRSTVWXZ"
-    return f"{random_generator.choice(letters)}{random_generator.choice(letters)}-{random_generator.randint(100, 999)}-{random_generator.choice(letters)}{random_generator.choice(letters)}"
+# Codes qui renvoient à des tables hors périmètre : de simples listes suffisent.
+TRACTEURS = [f"T{3001 + i}" for i in range(300)]
+REMORQUES = [f"R{5001 + i}" for i in range(380)]
+AFFRETES = [f"A{201 + i}" for i in range(70)]
 
 
 class Dims:
@@ -108,8 +101,13 @@ class Dims:
         self.rows = {}           # table -> {pk_tuple: row}
         self.changed = {}        # table -> {pk_tuple: row} (à émettre à la prochaine extraction)
         self.pools = filler.pools
-        self.lstv_ids = {}
-        self._id_counters = {"CLT": 10000, "AGEN": 1000, "TRAC": 3000, "REMQ": 5000, "SOC": 200}
+        keywords = [(prefix, keyword) for prefix, items in LSTV.items() for keyword in items]
+        self.lstv_ids = {key: 100 + index for index, key in enumerate(keywords)}
+        self._id_counters = {"CLT": 10000, "AGEN": 1000}
+        # communes (françaises puis étrangères) : servent aux adresses, pas écrites en table
+        self.cities = [{"CLECOM": 10000 + i, "PAYS": 250, "CP": postal_code, "VILLE": name} for i, (postal_code, name, _) in enumerate(CITIES)]
+        self.cities += [{"CLECOM": 19000 + i, "PAYS": country, "CP": postal_code, "VILLE": name} for i, (postal_code, name, country) in enumerate(FOREIGN)]
+        self.cities_by_cp = {city["CP"]: city for city in self.cities}
 
     def _put(self, table, row, reference_date, fill_missing_columns=True):
         if fill_missing_columns:
@@ -132,68 +130,16 @@ class Dims:
             "COND": active_keys("AGEN", lambda row: row["TYPC_AGE"] == "CO"),
             "SEDENT": active_keys("AGEN", lambda row: row["TYPC_AGE"] == "EX"),
             "COMM": active_keys("AGEN", lambda row: row["TYPC_AGE"] == "CM"),
-            "TRAC": active_keys("TRAC", lambda row: row["DTDEB"] <= reference_date),
-            "REMQ": active_keys("REMQ", lambda row: row["DTDEB"] <= reference_date),
-            "AFFRETE": active_keys("SCTE", lambda row: row["FM0_TSP"] == "AFF"),
-            "SOC_INT": ["61"],
             "PROD": active_keys("PROD"), "ACTI": active_keys("ACTI"), "PRST": active_keys("PRST"),
-            "TITR": [key[0] for key in rows["TITR"]], "AGCE": [agency[0] for agency in AGENCES if agency[0] != "07"],
-            "COM": [key[0] for key in rows["COM"]], "R119": [key[0] for key in rows["R119"]],
-            "MTFA": [key[0] for key in rows["MTFA"]], "LITG": [key[0] for key in rows["LITG"]],
-            "LITG_NAT": [key[0] for key in rows["LITG_NAT"]],
+            "AGCE": [agency[0] for agency in AGENCES if agency[0] != "07"],
+            "TRAC": TRACTEURS, "REMQ": REMORQUES, "AFFRETE": AFFRETES, "SOC_INT": ["61"],
+            "TITR": ["T01", "T02", "T03"], "R119": [1, 2, 3, 8, 9], "MTFA": list(range(1, 9)),
+            "COM": [city["CLECOM"] for city in self.cities],
         })
         self.pools["LSTV_ANY"] = list(self.lstv_ids.values())
-        self.cities_by_cp = {row["CP"]: row for row in rows["COM"].values()}
 
     def build_initial(self):
         config, random_generator, start_date = self.config, self.random_generator, self.config.start
-        for country_code, label, iso_alpha3, iso_alpha2 in [(250, "FRANCE", "FRA", "FR"), (756, "SUISSE", "SUI", "CH"), (380, "ITALIE", "ITA", "IT"),
-                                                            (276, "ALLEMAGNE", "ALL", "DE"), (56, "BELGIQUE", "BEL", "BE"), (724, "ESPAGNE", "ESP", "ES"),
-                                                            (442, "LUXEMBOURG", "LUX", "LU"), (40, "AUTRICHE", "AUT", "AT")]:
-            self._put("PAYS", {"PAYS": country_code, "LIB": label, "ABRG": iso_alpha3, "ISO3166_ALPHA2": iso_alpha2, "TN_PAYS_NUMBER": country_code}, start_date)
-        for city_index, (postal_code, city_name, department) in enumerate(CITIES):
-            self._put("COM", {"CLECOM": 10000 + city_index, "PAYS": 250, "REGD": int(department) if department.isdigit() else None, "CP": postal_code,
-                              "INSEE": f"{department}{random_generator.randint(1, 999):03d}", "VILLE": city_name, "UTILE": "O", "LIBPAYS": "FRANCE"}, start_date)
-        for city_index, (postal_code, city_name, country_code) in enumerate(FOREIGN):
-            self._put("COM", {"CLECOM": 19000 + city_index, "PAYS": country_code, "CP": postal_code, "VILLE": city_name, "UTILE": "O",
-                              "LIBPAYS": {756: "SUISSE", 380: "ITALIE", 276: "ALLEMAGNE"}[country_code]}, start_date)
-        next_lstv_id = 100
-        for prefix, items in LSTV.items():
-            for keyword, label in items:
-                self.lstv_ids[(prefix, keyword)] = next_lstv_id
-                self._put("LSTV", {"ID_LSTV": next_lstv_id, "PREF": prefix, "MOTCLE": keyword, "LIB": label, "IMG": None, "ISOMP": 1}, start_date)
-                next_lstv_id += 1
-        families = {("ACT", activity[2], activity[3]) for activity in ACTIVITES} | {("APT", "TR", "LT"), ("APT", "TR", "MA"), ("APT", "TR", "SV"),
-                                                                                    ("CVO", "CV", "TR"), ("CVO", "CV", "SR"), ("CVO", "CV", "PO"),
-                                                                                    ("FRT", "TR", "LT"), ("FRT", "TR", "MA"), ("FRT", "TX", "GZ"), ("FRT", "RM", "CO")}
-        for prefix, family_level_0, family_level_1 in sorted(families):
-            self._put("FAMI", {"PREF": prefix, "FM0": family_level_0, "FM1": family_level_1, "LIB": f"FAMILLE {prefix} {family_level_0}-{family_level_1}", "MOTCLE": family_level_0}, start_date)
-        for prefix, family_level_0, family_level_1, family_level_2, label in [("TEC", "TR", "4X2", "440", "TRACTEUR 4X2 440CV"), ("TEC", "TR", "4X2", "480", "TRACTEUR 4X2 480CV"),
-                                                                              ("TEC", "TR", "6X4", "520", "TRACTEUR 6X4 520CV"), ("TEC", "SR", "CIT", "30M", "SEMI CITERNE 30M3"),
-                                                                              ("TEC", "SR", "BEN", "25M", "SEMI BENNE 25M3"), ("TEC", "SR", "PLA", "13M", "SEMI PLATEAU 13M"),
-                                                                              ("TEC", "ENM", "TOU", "08M", "TOUPIE 8M3")]:
-            self._put("FTEC", {"PREF": prefix, "FM0": family_level_0, "FM1": family_level_1, "FM2": family_level_2, "LIB": label, "COUTKM": round(random_generator.uniform(.9, 1.6), 3)}, start_date)
-        for prefix, type_code, label in [("NCD", "C", "COMMANDE"), ("NCD", "A", "AVOIR"), ("NCD", "H", "HORS FACTURATION"),
-                                         ("NCD", "G", "GRATUIT"), ("MRD", "TE", "TELEPHONE"), ("MRD", "ML", "MAIL"), ("MRD", "ED", "EDI"),
-                                         ("MRD", "PO", "PORTAIL CLIENT"), ("VEH", "TR", "TRACTEUR"), ("VEH", "SR", "SEMI-REMORQUE"),
-                                         ("VEH", "PO", "PORTEUR"), ("AGE", "CO", "CONDUCTEUR"), ("AGE", "EX", "EXPLOITANT"),
-                                         ("AGE", "CM", "COMMERCIAL"), ("NCH", "Q", "QUALIMAT"), ("VOY", "N", "NORMAL"), ("VOY", "R", "RETOUR")]:
-            self._put("TYPC", {"PREF": prefix, "TYPC": type_code, "LIB": label, "IMG": None}, start_date)
-        for title_code, label in [("T01", "TRANSPORT"), ("T02", "TRANSPORT + TAXES"), ("T03", "PRESTATIONS ANNEXES"),
-                                  ("T04", "LOCATION"), ("T05", "REFACTURATION"), ("T06", "DIVERS")]:
-            self._put("TITR", {"TITR": title_code, "LIB": label}, start_date)
-        for vat_code, label, vat_rate in [(1, "TVA 20%", .2), (2, "TVA 10%", .1), (3, "TVA 5.5%", .055), (8, "AUTOLIQUID.", 0.0), (9, "EXONERE", 0.0)]:
-            self._put("R119", {"CODE": vat_code, "LIBELLE": label, "TAUX": vat_rate, "TAUX2": vat_rate * 100, "EXIGIBILITE": "D",
-                               "DTDEB": date(2014, 1, 1), "NOTE": None}, start_date)
-        for mtfa_id, (label, mtfa_type) in enumerate([("ANNULATION CLIENT", 1), ("DOUBLON DE SAISIE", 1), ("ERREUR DE SAISIE", 1),
-                                                      ("METEO / CHANTIER ARRETE", 2), ("PAS DE MOYEN DISPONIBLE", 2), ("REPORT CLIENT", 2),
-                                                      ("PANNE CENTRALE CLIENT", 2), ("GREVE / BLOCAGE", 2)], 1):
-            self._put("MTFA", {"ID_MTFA": mtfa_id, "MTFA_LIB": label, "MTFA_TYPE": mtfa_type}, start_date)
-        for litigation_code, label in [("RET", "RETARD LIVRAISON"), ("AVA", "AVARIE MARCHANDISE"), ("MAN", "MANQUANT"), ("FAC", "ERREUR FACTURATION"),
-                                       ("ATT", "TEMPS D'ATTENTE"), ("POL", "POLLUTION PRODUIT"), ("CASS", "CASSE MATERIEL CLIENT"), ("ADR", "ERREUR ADRESSE")]:
-            self._put("LITG", {"LITG": litigation_code, "LIB": label}, start_date)
-        for nature_code, label in [("CLI", "LITIGE CLIENT"), ("AFF", "LITIGE AFFRETE"), ("INT", "LITIGE INTERNE"), ("ASS", "SINISTRE ASSURANCE")]:
-            self._put("LITG_NAT", {"NATURE": nature_code, "LIB": label, "COMMENTAIRE": None, "UTILE": "O"}, start_date)
         for activity_code, label, family_level_0, family_level_1, _ in ACTIVITES:
             self._put("ACTI", {"ACTI": activity_code, "LIB": label, "FM0_AMT": family_level_0, "FM1_AMT": family_level_1, "UTILE": "N" if activity_code == "OLD" else "O"}, start_date)
         self.prod_by_acti = {}
@@ -210,29 +156,19 @@ class Dims:
         for service_code, label in PRESTATIONS:
             self._put("PRST", {"PRST": service_code, "LIB": label, "FM0_APT": "TR", "FM1_APT": "MA" if service_code in ("MAN", "ATT", "POMP") else "LT",
                                "UTILE": "O", "ACTI": None, "EAN": None}, start_date)
-        self._put("SCTE", {"SOC": "61", "ENS1": "SOCIETE TRANSPORT DEMO", "PAYS": 250, "CP": "73000", "VILLE": "CHAMBERY",
-                           "FM0_TSP": "INT", "FM0_ENT": "GRP", "UTILE": "O", "DEVISE": "EUR", "WFPRIXAFF": 0}, start_date)
-        self._put("SCTE", {"SOC": "TLS", "ENS1": "FOURNISSEUR PAR DEFAUT", "PAYS": 250, "FM0_TSP": "DEF", "UTILE": "O",
-                           "DEVISE": "EUR", "WFPRIXAFF": 0}, start_date)
-        for _ in range(70):
-            self.new_affrete(start_date, initial=True)
         for _ in range(380):
             self.new_agent(start_date, "CO", initial=True)
         for _ in range(70):
             self.new_agent(start_date, "EX", initial=True)
         for _ in range(25):
             self.new_agent(start_date, "CM", initial=True)
-        for _ in range(300):
-            self.new_vehicle("TRAC", start_date, initial=True)
-        for _ in range(380):
-            self.new_vehicle("REMQ", start_date, initial=True)
         self.refresh_pools(start_date)
         for _ in range(1300):
             self.new_client(start_date, initial=True)
         self.refresh_pools(start_date)
 
     def _city(self):
-        return self.random_generator.choice(list(self.rows["COM"].values())[:len(CITIES)])
+        return self.random_generator.choice(self.cities[:len(CITIES)])
 
     def new_client(self, creation_date, initial=False):
         random_generator = self.random_generator
@@ -263,30 +199,7 @@ class Dims:
         if random_generator.random() < .1 and len(self.rows.get("CLTS", {})) > 20:   # client payé par un autre (siège)
             other = random_generator.choice(list(self.rows["CLTS"].values()))
             row["RGT_CLT"] = row["SIEGE_CLT"] = other["CLT"]
-        if random_generator.random() < .04:
-            self._put("CLCM", {"CLT": client_code, "DTDEB": max(approval_date, date(2022, 1, 1)), "DTFIN": date(2027, 12, 31),
-                               "REFCONTRAT": f"MANDAT-{client_code}"}, creation_date)
         return self._put("CLTS", row, creation_date)
-
-    def new_affrete(self, creation_date, initial=False):
-        random_generator = self.random_generator
-        self._id_counters["SOC"] += 1
-        company_code = f"A{self._id_counters['SOC']}"
-        city = self._city()
-        name = f"TRANSPORTS {random_generator.choice(NOMS)}" if random_generator.random() < .7 else f"{random_generator.choice(NOMS)} LOGISTIQUE"
-        row = {"SOC": company_code, "ENS1": name, "ADR1": f"{random_generator.randint(1, 120)} {random_generator.choice(STREETS)}", "CP": city["CP"],
-               "VILLE": city["VILLE"], "PAYS": 250, "CLECOM": city["CLECOM"], "FM0_TSP": "AFF", "FM1_TSP": random_generator.choice(["01", "02"]),
-               "FM0_ENT": "HGR", "FM1_ENT": "00", "UTILE": "O", "DEVISE": "EUR", "SIREN": f"{random_generator.randint(100000000, 999999999)}",
-               "NIC": f"{random_generator.randint(10, 999):05d}", "DTAPP": creation_date if not initial else date(2010, 1, 1) + timedelta(days=random_generator.randint(0, 4500)),
-               "WFPRIXAFF": 0, "AFFRETE": company_code, "LICENCE": f"LIC{random_generator.randint(10000, 99999)}"}
-        row["_W"] = random_generator.paretovariate(1.5)
-        self._put("SCTE", row, creation_date)
-        if random_generator.random() < .35:
-            self._put("SCCM", {"SOC": company_code, "DTDEB": max(row["DTAPP"], date(2022, 1, 1)), "DTFIN": date(2027, 6, 30),
-                               "REFCONTRAT": f"MDT-{company_code}"}, creation_date)
-        if random_generator.random() < .6:
-            self._put("PSTE", {"SOC": company_code, "PREF": "CP", "MOTCLE": "DASHDOC", "VALEUR1": random_generator.choice([0, 1]), "VALEUR2": None}, creation_date)
-        return row
 
     def new_agent(self, creation_date, agent_type, initial=False):
         random_generator = self.random_generator
@@ -307,29 +220,6 @@ class Dims:
                "EMAIL": f"{first_name.lower()}.{last_name.lower()}@exemple-satm.test", "UTILE": "O",
                "AGCE_DEF": random_generator.choice([a[0] for a in AGENCES if a[0] != "07"]), "CLECOM": city["CLECOM"], "IS_USER": 1 if agent_type != "CO" else 0}
         return self._put("AGEN", row, creation_date)
-
-    def new_vehicle(self, table, creation_date, initial=False):
-        random_generator = self.random_generator
-        key = "TRAC" if table == "TRAC" else "REMQ"
-        self._id_counters[key] += 1
-        code = f"{key[0]}{self._id_counters[key]}"
-        start_date = (date(2014, 1, 1) + timedelta(days=random_generator.randint(0, 3200))) if initial else creation_date
-        if start_date > self.config.start and initial:
-            start_date = self.config.start - timedelta(days=random_generator.randint(30, 2500))
-        row = {key: code, "MOTCLE": random_license_plate(random_generator), "TYPC_VEH": "TR" if table == "TRAC" else "SR", "DTDEB": start_date, "DTFIN": None,
-               "SOCPRO": "61", "SOCUTI": "61", "DTIMMA": start_date - timedelta(days=random_generator.randint(0, 60)),
-               "MARQUE": random_generator.choice(["MARQUE-A", "MARQUE-B", "MARQUE-C", "MARQUE-D"]),
-               "ENERGIE": random_generator.choice(["GO", "GO", "GO", "GNL", "B100", "HVO"]), "UTILE": "O", "HORSPARC": "N",
-               "SUSPENSION": 0, "FM0_CVO": "CV", "FM1_CVO": "TR" if table == "TRAC" else "SR", "PARC": None,
-               "LSTV_PARC_TYPEVEHL": self.lstv_ids[("PARC_TYPEVEHL", "TRACT" if table == "TRAC" else random_generator.choice(["SEMI", "CIT"]))],
-               "IMMAW": None, "CATH": None}
-        if table == "TRAC":
-            row.update({"FM0_TRA": "TR", "FM1_TRA": random_generator.choice(["4X2", "4X2", "6X4"]), "FM2_TRA": random_generator.choice(["440", "480", "520"]),
-                        "CG_V7_CO2": round(random_generator.uniform(700, 900), 2), "CLASSE_EURO": random_generator.choice(["EURO 6", "EURO 6", "EURO 5"])})
-        else:
-            row.update({"FM0_REM": random_generator.choice(["SR", "ENM"]), "FM1_REM": random_generator.choice(["CIT", "BEN", "PLA", "TOU"]), "FM2_REM": "00"})
-        row["_AGCE"] = random_generator.choice([a[0] for a in AGENCES if a[0] != "07"])
-        return self._put(table, row, creation_date)
 
     def evolve(self, year, month, month_start):
         """Changements du mois : nouveaux éléments, départs, modifications d'attributs."""
@@ -358,29 +248,7 @@ class Dims:
             self.changed.setdefault("AGEN", {})[(row["AGEN"],)] = row
         for _ in range(random_generator.randint(2, 6)):                  # embauches
             self.new_agent(month_start + timedelta(days=random_generator.randint(0, 27)), random_generator.choices(["CO", "EX", "CM"], [85, 12, 3])[0])
-        for table, key in (("TRAC", "TRAC"), ("REMQ", "REMQ")):
-            active_rows = [row for row in rows[table].values() if row["UTILE"] == "O"]
-            for row in random_generator.sample(active_rows, random_generator.randint(2, 5)):    # sorties de parc / réaffectation d'agence
-                if random_generator.random() < .6:
-                    row.update({"UTILE": "N", "DTFIN": month_start + timedelta(days=random_generator.randint(0, 27))})
-                else:
-                    row["_AGCE"] = random_generator.choice([a[0] for a in AGENCES if a[0] != "07"])
-                    row["SUSPENSION"] = random_generator.choice([0, 1])
-                self.changed.setdefault(table, {})[(row[key],)] = row
-            for _ in range(random_generator.randint(2, 6)):
-                self.new_vehicle(table, month_start + timedelta(days=random_generator.randint(0, 27)))
-        if random_generator.random() < .5:
-            self.new_affrete(month_start)
-        if random_generator.random() < .3:
-            active_subcontractors = [row for row in rows["SCTE"].values() if row["FM0_TSP"] == "AFF" and row["UTILE"] == "O"]
-            row = random_generator.choice(active_subcontractors)
-            row["UTILE"] = "N"
-            self.changed.setdefault("SCTE", {})[(row["SOC"],)] = row
         if year == 2025 and month == 6:                            # nouvelle prestation au catalogue
             self._put("PRST", {"PRST": "BAS", "LIB": "TRANSPORT BAS CARBONE", "FM0_APT": "TR", "FM1_APT": "LT", "UTILE": "O",
                                "ACTI": None, "EAN": None}, month_start)
-        if year == 2024 and month == 1:                            # libellé modifié (SCD type 1)
-            row = rows["TITR"][("T06",)]
-            row["LIB"] = "DIVERS / REFACTURATIONS"
-            self.changed.setdefault("TITR", {})[("T06",)] = row
         self.refresh_pools(month_start)
