@@ -1,0 +1,851 @@
+"TABLE_NAME","COLUMN_ID","COLUMN_NAME","DATA_TYPE","DATA_LENGTH","DATA_PRECISION","DATA_SCALE","NULLABLE","COMMENTS"
+ACTI,1,ACTI,VARCHAR2,12,,,N,code activité
+ACTI,2,LIB,VARCHAR2,25,,,Y,libellé
+ACTI,3,FM0_AMM,VARCHAR2,3,,,Y,famille activité moyen matériel
+ACTI,4,FM1_AMM,VARCHAR2,3,,,Y,sous-famille
+ACTI,5,FM0_AMT,VARCHAR2,3,,,Y,famille activité mode de transport
+ACTI,6,FM1_AMT,VARCHAR2,3,,,Y,sous-famille
+ACTI,7,FM0_AZT,VARCHAR2,3,,,Y,famille activité zone de transport
+ACTI,8,FM1_AZT,VARCHAR2,3,,,Y,sous-famille
+ACTI,9,FM0_APT,VARCHAR2,3,,,Y,famille activité prestation
+ACTI,10,FM1_APT,VARCHAR2,3,,,Y,sous-famille
+ACTI,11,FM0_APR,VARCHAR2,3,,,Y,famille activité produit
+ACTI,12,FM1_APR,VARCHAR2,3,,,Y,sous-famille
+ACTI,13,DCPG1,VARCHAR2,3,,,Y,code découpage exploitation
+ACTI,14,DCPG2,VARCHAR2,3,,,Y,code découpage taxation
+ACTI,15,FMME1,VARCHAR2,3,,,Y,famille technique du mmex
+ACTI,16,FMME2,VARCHAR2,3,,,Y,sous-famille
+ACTI,17,TYPLOT,VARCHAR2,2,,,Y,type de lot par défaut de l'activité
+ACTI,18,TARIF,VARCHAR2,8,,,Y,code tarif par défaut de l'activité
+ACTI,19,UTILE,VARCHAR2,1,,,Y,code activité utilisée O/N
+ACTI,20,UNC1,NUMBER,22,1,0,Y,présence obligatoire de la quantité définie par le parametre ICR C_UNC1
+ACTI,21,UNC2,NUMBER,22,1,0,Y,présence obligatoire de la quantité définie par le parametre ICR C_UNC2
+ACTI,22,UNC3,NUMBER,22,1,0,Y,présence obligatoire de la quantité définie par le parametre ICR C_UNC3
+ACTI,23,UNC4,NUMBER,22,1,0,Y,présence obligatoire de la quantité définie par le parametre ICR C_UNC4
+ACTI,24,UNC5,NUMBER,22,1,0,Y,présence obligatoire de la quantité définie par le parametre ICR C_UNC5
+ACTI,25,UNC6,NUMBER,22,1,0,Y,présence obligatoire de la quantité définie par le parametre ICR C_UNC6
+ACTI,26,UNC7,NUMBER,22,1,0,Y,présence obligatoire de la quantité définie par le parametre ICR C_UNC7
+ACTI,27,UNC8,NUMBER,22,1,0,Y,présence obligatoire de la quantité définie par le parametre ICR C_UNC8
+ACTI,28,EMBA,VARCHAR2,6,,,Y,Code emballage
+AGEN,1,AGEN,VARCHAR2,8,,,N,code agent
+AGEN,2,AGENP,NUMBER,22,4,0,Y,code agent de la paie
+AGEN,3,SOCEMP,VARCHAR2,10,,,Y,code société employeur
+AGEN,4,SOCUTI,VARCHAR2,10,,,Y,code société utilisatrice
+AGEN,5,SOCINT,VARCHAR2,10,,,Y,code société intérim
+AGEN,6,TYPC_AGE,VARCHAR2,2,,,Y,code type agent
+AGEN,7,TYPC_AG2,VARCHAR2,2,,,Y,code type appartenance
+AGEN,8,NOM,VARCHAR2,50,,,Y,nom
+AGEN,9,PRENOM,VARCHAR2,20,,,Y,prénom
+AGEN,10,ADR1,VARCHAR2,100,,,Y,adresse
+AGEN,11,ADR2,VARCHAR2,100,,,Y,
+AGEN,12,ADR3,VARCHAR2,100,,,Y,
+AGEN,13,CP,VARCHAR2,7,,,Y,code postal
+AGEN,14,VILLE,VARCHAR2,26,,,Y,ville
+AGEN,15,PAYS,NUMBER,22,3,0,Y,pays
+AGEN,16,REGION,VARCHAR2,5,,,Y,code région
+AGEN,17,TELPH,VARCHAR2,21,,,Y,téléphone personnel
+AGEN,18,TELPH2,VARCHAR2,21,,,Y,"2ème téléphone"
+AGEN,19,LIBTEL2,VARCHAR2,25,,,Y,libellé 2ème téléphone
+AGEN,20,TELPH3,VARCHAR2,21,,,Y,"3ème téléphone"
+AGEN,21,LIBTEL3,VARCHAR2,25,,,Y,libellé 3ème téléphone
+AGEN,22,DTN,DATE,7,,,Y,date de naissance
+AGEN,23,DTDEB,DATE,7,,,Y,date d'embauche
+AGEN,24,DTFIN,DATE,7,,,Y,date de départ
+AGEN,25,DTPERM,DATE,7,,,Y,date de validité du permis
+AGEN,26,NUMPERM,VARCHAR2,12,,,Y,n° du permis
+AGEN,27,DTPERM2,DATE,7,,,Y,date (permis délivré le)
+AGEN,28,PERMPAR,VARCHAR2,26,,,Y,permis délivré par
+AGEN,29,DTPAS,DATE,7,,,Y,date de validité du passeport
+AGEN,30,NUMPAS,VARCHAR2,12,,,Y,n° du passeport
+AGEN,31,FCTA,VARCHAR2,2,,,Y,code fonction
+AGEN,32,FM0_AGE,VARCHAR2,3,,,Y,famille agent
+AGEN,33,FM1_AGE,VARCHAR2,3,,,Y,sous-famille agent
+AGEN,34,TRAC,VARCHAR2,8,,,Y,code tracteur habituel
+AGEN,35,REMQ,VARCHAR2,8,,,Y,code remorque habituel
+AGEN,36,COUTJ,NUMBER,22,17,9,Y,coût de revient / jour
+AGEN,37,COUTH,NUMBER,22,17,9,Y,coût de revient / heure
+AGEN,38,TELCOD,NUMBER,22,6,0,Y,n° téléphone codifié
+AGEN,39,NPERMI,VARCHAR2,12,,,Y,n° permis international
+AGEN,40,DPERMI,DATE,7,,,Y,date permis international
+AGEN,41,UTILE,VARCHAR2,1,,,Y,code agent utilisé O/N
+AGEN,42,FM0_CVO,VARCHAR2,3,,,Y,code famille coût
+AGEN,43,FM1_CVO,VARCHAR2,3,,,Y,code sous-famille coût
+AGEN,44,CONNEXION,VARCHAR2,64,,,Y,Login de connexion
+AGEN,45,FLOTTE,VARCHAR2,1,,,Y,Flotte propre O/N
+AGEN,46,PARC,VARCHAR2,5,,,Y,PARC
+AGEN,47,CLTPTG,VARCHAR2,10,,,Y,Site Garage
+AGEN,48,PTLGG,VARCHAR2,10,,,Y,Site Garage
+AGEN,49,TDSCCODESITE,NUMBER,22,4,0,Y,TDSCCODESITE
+AGEN,50,TDSCCODESOCIETE,VARCHAR2,4,,,Y,TDSCCODESOCIETE
+AGEN,51,EMAIL,VARCHAR2,64,,,Y,EMAIL
+AGEN,52,IS_USER,NUMBER,22,1,0,Y,est un utilisateur applicatif
+AGEN,53,AGCE_DEF,VARCHAR2,10,,,Y,code agence par défaut
+AGEN,54,REMQ2,VARCHAR2,8,,,Y,code remorque 2
+AGEN,55,IS_HOLD_REF,NUMBER,22,1,0,Y,Gestion par Referentiel-Web pour ajout/modification
+AGEN,56,CLECOM,NUMBER,22,9,0,Y,Identifiant de la commune
+AGEN,57,CATH,VARCHAR2,13,,,Y,
+AGEN,58,ID_GEDMOUV,VARCHAR2,64,,,Y,
+CLTS,1,CLT,VARCHAR2,10,,,N,code client
+CLTS,2,MOTCLE,VARCHAR2,12,,,Y,motclé
+CLTS,3,ENS1,VARCHAR2,40,,,Y,nom
+CLTS,4,ENS2,VARCHAR2,40,,,Y,
+CLTS,5,ENS3,VARCHAR2,40,,,Y,
+CLTS,6,ADR1,VARCHAR2,40,,,Y,Adresse
+CLTS,7,ADR2,VARCHAR2,40,,,Y,
+CLTS,8,ADR3,VARCHAR2,40,,,Y,
+CLTS,9,CP,VARCHAR2,7,,,Y,Code postal
+CLTS,10,VILLE,VARCHAR2,26,,,Y,ville
+CLTS,11,PAYS,NUMBER,22,3,0,Y,pays
+CLTS,12,ZGEO,VARCHAR2,5,,,Y,code zone géographique
+CLTS,13,REGION,VARCHAR2,5,,,Y,code région
+CLTS,14,TELINT,VARCHAR2,4,,,Y,n° poste
+CLTS,15,TELPH,VARCHAR2,21,,,Y,téléphone
+CLTS,16,TELCP,VARCHAR2,21,,,Y,télécopie
+CLTS,17,TELEX,VARCHAR2,10,,,Y,télex
+CLTS,18,ACOM,VARCHAR2,8,,,Y,code agent commercial
+CLTS,19,MODRGT,NUMBER,22,2,0,Y,mode de réglement
+CLTS,20,DELRGT,NUMBER,22,6,0,Y,délai de réglement
+CLTS,21,TYPRGT,NUMBER,22,3,0,Y,type de réglement
+CLTS,22,CODEBAN,VARCHAR2,5,,,Y,code banque
+CLTS,23,CODEGUI,VARCHAR2,5,,,Y,code guichet
+CLTS,24,NUMCOMPTE,VARCHAR2,11,,,Y,n° compte
+CLTS,25,CLERIB,VARCHAR2,2,,,Y,clé rib
+CLTS,26,AGENCE,VARCHAR2,24,,,Y,agence
+CLTS,27,INTIT,VARCHAR2,24,,,Y,intitulé
+CLTS,28,FAC_CLT,VARCHAR2,10,,,Y,code client à facturer (pour adresse)
+CLTS,29,RGT_CLT,VARCHAR2,10,,,Y,code client payeur (pour imputation)
+CLTS,30,DTAPP,DATE,7,,,Y,date de création
+CLTS,31,OBSFC,VARCHAR2,75,,,Y,observation facture
+CLTS,32,TYPC_CMC,VARCHAR2,2,,,Y,code type commercial
+CLTS,33,TYPC_DGP,VARCHAR2,2,,,Y,code degré partenariat
+CLTS,34,ACTI,VARCHAR2,12,,,Y,code activité transport (si unique)
+CLTS,35,SOCF,VARCHAR2,10,,,Y,code société facturante (si unique)
+CLTS,36,SOLV,VARCHAR2,2,,,Y,code solvabilité
+CLTS,37,ARND,VARCHAR2,2,,,Y,code arrondi
+CLTS,38,FM0_TCL,VARCHAR2,3,,,Y,famille tarifaire
+CLTS,39,FM1_TCL,VARCHAR2,3,,,Y,sous-famille tarifaire
+CLTS,40,FM0_SCL,VARCHAR2,3,,,Y,famille statistique
+CLTS,41,FM1_SCL,VARCHAR2,3,,,Y,sous-famille statistique
+CLTS,42,FM0_ENT,VARCHAR2,3,,,Y,famille groupe
+CLTS,43,FM1_ENT,VARCHAR2,3,,,Y,sous-famille groupe
+CLTS,44,NOMEXP,VARCHAR2,20,,,Y,nom exploitant
+CLTS,45,POSEXP,VARCHAR2,4,,,Y,n° poste exploitant
+CLTS,46,TELEXP,VARCHAR2,21,,,Y,téléphone exploitant
+CLTS,47,TCPEXP,VARCHAR2,21,,,Y,télécopie exploitant
+CLTS,48,TLXEXP,VARCHAR2,10,,,Y,télex exploitant
+CLTS,49,COMEXP,VARCHAR2,75,,,Y,commentaire d'exploitation
+CLTS,50,COMCPT,VARCHAR2,75,,,Y,commentaire comptable
+CLTS,51,ENCCDE,NUMBER,22,17,9,Y,total encours commande
+CLTS,52,ENCMAX,NUMBER,22,17,9,Y,total encours maxi autorisé
+CLTS,53,ENCFAC,NUMBER,22,17,9,Y,total encours facture
+CLTS,54,ENCCPT,NUMBER,22,17,9,Y,total encours comptabilité
+CLTS,55,COMPTA,VARCHAR2,1,,,Y,client présent en compta O/N
+CLTS,56,ICG,VARCHAR2,16,,,Y,imputation comptable
+CLTS,57,PTE,VARCHAR2,10,,,Y,point logistique d'expédition (si unique)
+CLTS,58,PTD,VARCHAR2,10,,,Y,point logistique destination (si unique)
+CLTS,59,PRST,VARCHAR2,12,,,Y,code prestation
+CLTS,60,CLECOM,NUMBER,22,9,0,Y,clé de la commune
+CLTS,61,NII,VARCHAR2,15,,,Y,n° d'identification intra-communautaire
+CLTS,62,CLTPTE,VARCHAR2,10,,,Y,code client du ptlog expédition
+CLTS,63,CLTPTD,VARCHAR2,10,,,Y,code client du ptlog destination
+CLTS,64,CEDEX,VARCHAR2,26,,,Y,cédex
+CLTS,65,TARIF,VARCHAR2,8,,,Y,code tarif
+CLTS,66,PFET,VARCHAR2,8,,,Y,code présentation de facture
+CLTS,67,JURID,VARCHAR2,32,,,Y,"(SA, SARL,...)"
+CLTS,68,CAPITAL,NUMBER,22,22,2,Y,capital société du client
+CLTS,69,REGCOM,VARCHAR2,32,,,Y,registre du commerce
+CLTS,70,SIRET,VARCHAR2,25,,,Y,siret
+CLTS,71,APE,VARCHAR2,20,,,Y,code ape
+CLTS,72,DVFAC,VARCHAR2,3,,,Y,code devise
+CLTS,73,SOCREC,VARCHAR2,10,,,Y,code société de recouvrement
+CLTS,74,MTGAR,NUMBER,22,17,9,Y,montant garanti par la société de recouvrement
+CLTS,75,LPAJ,VARCHAR2,5,,,Y,code liste des pièces à joindre à la facture
+CLTS,76,RLV,VARCHAR2,1,,,Y,édition du relevé de facture O/N
+CLTS,77,NBLGB,NUMBER,22,1,0,Y,nbre lignes blanches entre 2 OT sur facture
+CLTS,78,MAXOT,NUMBER,22,2,0,Y,nbre maxi d'OT par facture
+CLTS,79,ACSO,VARCHAR2,12,,,Y,code activité du client
+CLTS,80,TELCOD,NUMBER,22,6,0,Y,n° téléphone codifié
+CLTS,81,ARTR,VARCHAR2,3,,,Y,code motif arrêt de trafic
+CLTS,82,SCTC,VARCHAR2,5,,,Y,code secteur commercial
+CLTS,83,MAXFAC,NUMBER,22,12,2,Y,montant maxi par facture
+CLTS,84,TYP2_RLC,VARCHAR2,2,,,Y,code type de relance
+CLTS,85,TYPC_KTN,VARCHAR2,2,,,Y,type de kms taxables en national
+CLTS,86,TYPC_KTI,VARCHAR2,2,,,Y,type de kms taxables en international
+CLTS,87,SEUILKMS,NUMBER,22,17,9,Y,seuil de basculement du kms FE en trajet
+CLTS,88,DTCDE1,DATE,7,,,Y,date première commande
+CLTS,89,DTCDE2,DATE,7,,,Y,date dernière commande
+CLTS,90,DTMODIF,DATE,7,,,Y,date dernière modif de la fiche client
+CLTS,91,TYPC_MDF,VARCHAR2,2,,,Y,mode de détermination date de préfact
+CLTS,92,TYPC_MDT,VARCHAR2,2,,,Y,mode de détermination date de taxation
+CLTS,93,TYPC_PFA,VARCHAR2,2,,,Y,code périodicité
+CLTS,94,ICGP,VARCHAR2,16,,,Y,code imputation comptable en provision
+CLTS,95,LCPF,VARCHAR2,5,,,Y,code controle préfact
+CLTS,96,ENCAIS,VARCHAR2,1,,,Y,encaissement par le conducteur O/N
+CLTS,97,TYP2_SYN,VARCHAR2,2,,,Y,code type de syndicat
+CLTS,98,BONASG,VARCHAR2,1,,,Y,bon à signer O/N
+CLTS,99,TRJT,VARCHAR2,12,,,Y,code trajet type si unique
+CLTS,100,TRJTC,VARCHAR2,10,,,Y,code client du trajet type
+CLTS,101,EAN,VARCHAR2,18,,,Y,code produit
+CLTS,102,CLTF,VARCHAR2,10,,,Y,client facturable si client = donneur d'ordre
+CLTS,103,MMEX,VARCHAR2,12,,,Y,code moyen matériel si unique
+CLTS,104,AGEN,VARCHAR2,8,,,Y,code agent qui a créé le client
+CLTS,105,SRVE,VARCHAR2,4,,,Y,code service qui a créé le client
+CLTS,106,TYPC_CLT,VARCHAR2,2,,,Y,"type de client (FActurable, DOnneur..)"
+CLTS,107,SUSTAX,VARCHAR2,1,,,Y,suspension de taxe O/N
+CLTS,108,VL1,VARCHAR2,4,,,Y,code VL
+CLTS,109,VFTRF,VARCHAR2,1,,,Y,V/F (=V si transfert en compta réalisé)
+CLTS,110,DTTRF,DATE,7,,,Y,date de transfert compta
+CLTS,111,FM0_COM,VARCHAR2,3,,,Y,code famille comptable
+CLTS,112,FM1_COM,VARCHAR2,3,,,Y,code sous-famille comptable
+CLTS,113,UTILE,VARCHAR2,1,,,Y,code client utilisé O/N
+CLTS,114,ONREC,VARCHAR2,1,,,Y,édition du récépissé O/N
+CLTS,115,NIC,VARCHAR2,5,,,Y,Code NIC
+CLTS,116,SIEGE_CLT,VARCHAR2,10,,,Y,SIEGE_CLT
+CLTS,117,SIREN,VARCHAR2,20,,,Y,numero de SIREN
+CLTS,118,FMA_CVT,VARCHAR2,4,,,Y,Famille vente Gesatel
+CLTS,119,FMA_CCP,VARCHAR2,4,,,Y,Famille compta Gesatel
+CLTS,120,VALMO_ATL,VARCHAR2,1,,,Y,Valorisation de la main d'oeuvre O/N Gesatel
+CLTS,121,VALAR_ATL,VARCHAR2,1,,,Y,"Valorisation des articles (V, A, P) Gesatel"
+CLTS,122,PFI_ATL,VARCHAR2,1,,,Y,Petites fournitures O/N
+CLTS,123,CPT_ATL,VARCHAR2,1,,,Y,Renseigner les écritures comptable O/N Gesatel
+CLTS,124,F_VTOR_ATL,VARCHAR2,1,,,Y,Une facture par vente OR O/N Gesatel
+CLTS,125,F_VTAR_ATL,VARCHAR2,1,,,Y,Une facture par vente Article O/N Gesatel
+CLTS,126,F_VH_ATL,VARCHAR2,1,,,Y,Une facture par véhicule O/N Gesatel
+CLTS,127,NOTES_ATL,VARCHAR2,2000,,,Y,NOTES_ATL
+CLTS,128,OBSLIV_ATL,VARCHAR2,2000,,,Y,Observation livraison
+CLTS,129,OBSFAC_ATL,VARCHAR2,2000,,,Y,Observation facturation
+CLTS,130,CODE_R_D,VARCHAR2,16,,,Y,"Code opération de valorisation des déchets, D => Code d'opération d'élimination des déchets"
+CLTS,131,IS_HOLD_BY_TRIGGER,NUMBER,22,1,0,Y,Maintenu par trigger
+CLTS,132,IBAN,VARCHAR2,34,,,Y,"code iban : Composition de l'IBAN (CP) 2 lettres, (CC) 2 chiffres, (BBAN) 30 positions
+"
+CLTS,133,BIC,VARCHAR2,11,,,Y,"Code bic : Composition du BIC Code Banque (LLLL) Code Pays (LL) Code Emplacement (XX) Code Branche (XXX)
+"
+CLTS,134,LANGUE,VARCHAR2,3,,,Y,identificateur
+CLTS,135,ECHPAL,VARCHAR2,1,,,Y,Echange palette
+CLTS,136,F_AGCE_ATL,VARCHAR2,1,,,Y,Prefacturation atelier : permet de preciser s'il faut une par agence O/N
+CLTS,137,VL2,VARCHAR2,4,,,Y,VL2
+CLTS,138,ID_NORME_LAVAGE,NUMBER,22,9,0,Y,Code de la norme Ã  appliquer pour les lavages.
+CLTS,139,IMPRO_ATL,NUMBER,22,1,0,Y,"permet d'indiquer s'il faut générer des voyages improductifs au planning pour ce client. O non (defaut), 1 oui "
+CLTS,140,ACTIVER_ADR_MANUELLE,NUMBER,22,1,0,N,Activer la saisie d adresse manuelle dans les séquences de la commande
+CLTS,141,NII_EXO,VARCHAR2,15,,,Y,n° d'identification intra-communautaire pour l'exonération de Tva
+CLTS,142,SINARI_ID,VARCHAR2,16,,,Y,Identifiant du client dans SINARI Network
+CLTS,143,UNTA,VARCHAR2,4,,,Y,Unité de taxation
+CLTS,144,FE_ADRESSE,VARCHAR2,125,,,Y,"Adresse de récéption (acheteur) utilisée par défaut pour la facture électronique (BT-49, /Invoice /cac:AccountingCustomerParty /cac:Party /cbc:EndpointID)"
+CLTS,145,FE_TYPE_ADRESSE,VARCHAR2,4,,,Y,"Type de l'adresse utilisée pour la facture électronique; si vide, 0225 est utilisé (BT-49-1 /Invoice /cac:AccountingCustomerParty /cac:Party /cbc:EndpointID /@schemeID"
+CLTS,146,FE_REF_ACHETEUR,VARCHAR2,255,,,Y,"Référence acheteur par défaut pour la facture électronique (BT-10, /Invoice /cbc:BuyerReference)"
+ORTR,1,ORTR,NUMBER,22,9,0,N,identifiant de la commande
+ORTR,2,DTDOSI,DATE,7,,,Y,date interne de l'OT
+ORTR,3,HDOSI,NUMBER,22,17,9,Y,heure interne de l'OT
+ORTR,4,PORD,VARCHAR2,8,,,Y,code agent preneur d'ordre
+ORTR,5,DORD,VARCHAR2,10,,,Y,code donneur d'ordre
+ORTR,6,NDORD,VARCHAR2,26,,,Y,nom de la personne donneur d'ordre
+ORTR,7,ACOM,VARCHAR2,8,,,Y,code agent commercial
+ORTR,8,APAF,VARCHAR2,8,,,Y,code apporteur d'affaire
+ORTR,9,TYPC_MRD,VARCHAR2,2,,,Y,"mode de réception du dossier (TE, FA, CO, FE, AS, TX, VO...)"
+ORTR,10,DTDOS,DATE,7,,,Y,date réception dossier
+ORTR,11,HDOS,NUMBER,22,17,9,Y,heure réception dossier
+ORTR,12,TYPC_NCD,VARCHAR2,2,,,Y,"nature du dossier (Cde, Devis, Avoir., HorsT..)"
+ORTR,13,CONTRAT,VARCHAR2,8,,,Y,code contrat
+ORTR,14,TYPC_PRV,VARCHAR2,2,,,Y,type de provenance du dossier
+ORTR,15,REFDOS,VARCHAR2,64,,,Y,référence dossier du client
+ORTR,16,TYPC_NCP,VARCHAR2,2,,,Y,nature commerciale du dossier (nature du fret)
+ORTR,17,CDECLT,VARCHAR2,64,,,Y,n° commande client
+ORTR,18,REFCDE,VARCHAR2,64,,,Y,référence commande client
+ORTR,19,OT,NUMBER,22,9,0,Y,n° ordre de transport interne
+ORTR,20,OTRA,NUMBER,22,9,0,Y,"n° ortr de rattachement GL (=ortr GL si OT TE/GL, 0 sinon)"
+ORTR,21,OTAP,NUMBER,22,9,0,Y,"n° ortr d'appartenance (=ortr GL si GL, ortr TE si TE, DE)"
+ORTR,22,ETATC,VARCHAR2,1,,,Y,état commande (C si TE plannifiable)
+ORTR,23,ETATR,VARCHAR2,1,,,Y,"état réalisation (P=phasé, V=voyage)"
+ORTR,24,TYPC_NTO,VARCHAR2,2,,,Y,"nature technique de l'OT (TE,DE,GL)"
+ORTR,25,TYPC_MTX,VARCHAR2,2,,,Y,mode de taxation (TE/DE/GL)
+ORTR,26,TAXA,VARCHAR2,2,,,Y,"taxation (TA=taxable, GR=gratuit)"
+ORTR,27,ACTI,VARCHAR2,12,,,Y,code activité
+ORTR,28,PRST,VARCHAR2,12,,,Y,code prestation
+ORTR,29,REFOT,VARCHAR2,64,,,Y,référence OT
+ORTR,30,TYPC_TRJ,VARCHAR2,2,,,Y,type de nature du trajet
+ORTR,31,ALRE,VARCHAR2,1,,,Y,"(A)ller, (R)etour ou (T)our"
+ORTR,32,INTER,VARCHAR2,1,,,Y,(I)nternational / (N)ational
+ORTR,33,EXPRT,VARCHAR2,1,,,Y,(E)xport /(I)mport
+ORTR,34,KMSP,NUMBER,22,5,0,Y,kms prévus depuis le trajet type
+ORTR,35,TPSP,NUMBER,22,17,9,Y,temps distancier de l'OT
+ORTR,36,NBJP,NUMBER,22,17,9,Y,nbre de jours prévus
+ORTR,37,TRJT,VARCHAR2,12,,,Y,code trajet type
+ORTR,38,TRJTC,VARCHAR2,10,,,Y,code client du trajet type
+ORTR,39,TYPC_NCHT,VARCHAR2,2,,,Y,code contrainte horaire du trajet
+ORTR,40,DTCE1,DATE,7,,,Y,date commande client au plus tôt
+ORTR,41,SEQCE,NUMBER,22,9,0,Y,n° interne première séquence
+ORTR,42,SEQCD,NUMBER,22,9,0,Y,n° interne séquence
+ORTR,43,EAN,VARCHAR2,18,,,Y,code produit
+ORTR,44,LIB,VARCHAR2,100,,,Y,libellé produit
+ORTR,45,LIBQTE,VARCHAR2,20,,,Y,quantité commandée (en littéral)
+ORTR,46,TYPLOT,VARCHAR2,2,,,Y,type de lot
+ORTR,47,OTG,NUMBER,22,9,0,Y,n° ot interne d'origine de la génération de l'avoir (ot qui garde le n° de voyage) ou d'origine de la duplication de type hors transport
+ORTR,48,SOCF,VARCHAR2,10,,,Y,code société facturante
+ORTR,49,CLT,VARCHAR2,10,,,Y,code client facturable
+ORTR,50,EXP,VARCHAR2,10,,,Y,code exploitant principal
+ORTR,51,CMR,VARCHAR2,64,,,Y,n° cmr (international)
+ORTR,52,RECEP,VARCHAR2,64,,,Y,n° récépissé
+ORTR,53,ATTACH,VARCHAR2,64,,,Y,n° d'attachement
+ORTR,54,BSD,VARCHAR2,64,,,Y,n° bon de destruction
+ORTR,55,BORD,VARCHAR2,64,,,Y,n° bordereau
+ORTR,56,TYPC_MDF,VARCHAR2,2,,,Y,code détermination date de pré-facturation
+ORTR,57,DTTF,DATE,7,,,Y,date du transport pour la pré-facturation
+ORTR,58,DTFAC,DATE,7,,,Y,date de la facture
+ORTR,59,FAC,NUMBER,22,10,0,Y,n° de facture
+ORTR,60,TARIF,VARCHAR2,8,,,Y,code tarif
+ORTR,61,MTNET,NUMBER,22,17,9,Y,montant net client
+ORTR,62,KMSTA,NUMBER,22,9,3,Y,kms taxable
+ORTR,63,ETATF,VARCHAR2,1,,,Y,"état facturation (P=prêt à facturer, F=facturé, E=édité)"
+ORTR,64,ETATT,VARCHAR2,1,,,Y,état de taxation (T=taxé)
+ORTR,65,TYPC_PFA,VARCHAR2,2,,,Y,code périodicité de facturation
+ORTR,66,NBCHG,NUMBER,22,2,0,Y,nbre de chargements différents
+ORTR,67,NBLIV,NUMBER,22,2,0,Y,nbre de livraisons différentes
+ORTR,68,SCONTRAT,VARCHAR2,4,,,Y,code sous-contrat
+ORTR,69,TAXE,NUMBER,22,9,0,Y,n° pré-facturation
+ORTR,70,TITR,VARCHAR2,12,,,Y,code titre sur facture
+ORTR,71,LIBQTER,VARCHAR2,20,,,Y,libellé quantité réelle (en littéral)
+ORTR,72,KMSMIC,NUMBER,22,5,0,Y,nbre de kms trajet distancier
+ORTR,73,KMSCNR,NUMBER,22,5,0,Y,nbre de kms trajet CNR
+ORTR,74,KMSFEM,NUMBER,22,5,0,Y,nbre de kms trajet FE distancier
+ORTR,75,KMSFEC,NUMBER,22,5,0,Y,nbre de kms trajet FE CNR
+ORTR,76,TYPC_AGD,VARCHAR2,2,,,Y,code assistance génération date trajet
+ORTR,77,TYPC_MDT,VARCHAR2,2,,,Y,mode de détermination date taxation
+ORTR,78,DTTAX,DATE,7,,,Y,date de référence pour la taxation
+ORTR,79,ETATDE,NUMBER,22,1,0,Y,"0/1(=1 si l'OT possède des OT DE)"
+ORTR,80,POINTE,VARCHAR2,1,,,Y,= R si OT pointé en retour de voyage
+ORTR,81,DTTRJ,DATE,7,,,Y,date du trajet
+ORTR,82,AGENU,VARCHAR2,8,,,Y,code agent qui a créé l'OT
+ORTR,83,TYPTAR,VARCHAR2,1,,,Y,"type de tarif (T)rajet, (C)lient, (A)ctivité ou (M)anuel"
+ORTR,84,COLIS,VARCHAR2,1,,,Y,présence de colisage O/N
+ORTR,85,DEBOURS,NUMBER,22,2,0,Y,nbre de lignes de débours générées en taxation
+ORTR,86,ETATBO,NUMBER,22,7,0,Y,n° interne du lot du bordereau de crédit associé
+ORTR,87,CRT,NUMBER,22,1,0,Y,"0/1 (=1 si OT généré en CRT)"
+ORTR,88,AVOIR,NUMBER,22,9,0,Y,n° interne de l'OT généré pour donner l'avoir (si typc_ncd = 'C' et otg <> 0)
+ORTR,89,DTSTAT,DATE,7,,,Y,date statistique de l'OT
+ORTR,90,FACAVO,NUMBER,22,10,0,Y,n° de la facture d'où est généré l'avoir (si typc_ncd = 'A')
+ORTR,91,NBPT2,NUMBER,22,2,0,Y,nbre total de séquences
+ORTR,92,NBCHG2,NUMBER,22,2,0,Y,nbre total de chargements
+ORTR,93,NBLIV2,NUMBER,22,2,0,Y,nbre total de livraisons
+ORTR,94,ETATV,VARCHAR2,1,,,Y,=R si voyage réalisé
+ORTR,95,ETATCA,VARCHAR2,1,,,Y,= R si l'OT a été traité dans ECV
+ORTR,96,ETATCUM,VARCHAR2,1,,,Y,= R si l'OT est passé en cumul
+ORTR,97,VFTRF,VARCHAR2,1,,,Y,=V/F (=V si l'OT doit passer dans l'interface comptable SAVAM)
+ORTR,98,DTTRF,DATE,7,,,Y,date de transfert
+ORTR,99,MMEXN,VARCHAR2,12,,,Y,code moyen matériel nécessaire
+ORTR,100,TIPF,VARCHAR2,12,,,Y,code portefeuille
+ORTR,101,CLDV,NUMBER,22,9,0,Y,code client divers pour l'adresse de facture
+ORTR,102,CLECOMF,NUMBER,22,9,0,Y,clé commune FE
+ORTR,103,TYPTP,NUMBER,22,1,0,Y,"0/1  (= 1 si OT de type travaux publics)"
+ORTR,104,ETATDUP,VARCHAR2,1,,,Y,"Attente, Généré (type duplication TP ABLO)"
+ORTR,105,ETATCNF,VARCHAR2,1,,,Y,O/N   (=O si confirmation au conducteur)
+ORTR,106,ZECOE,VARCHAR2,5,,,Y,code zone d'exploitation première séquence
+ORTR,107,ZECOD,VARCHAR2,5,,,Y,code zone d'exploitation première séquence
+ORTR,108,VE,VARCHAR2,26,,,Y,ville première séquence
+ORTR,109,VD,VARCHAR2,26,,,Y,ville dernière séquence
+ORTR,110,REGE,VARCHAR2,5,,,Y,code region première séquence
+ORTR,111,REGD,VARCHAR2,5,,,Y,code région dernière séquence
+ORTR,112,DTCD1,DATE,7,,,Y,date commande dernière séquence
+ORTR,113,ETATBENNE,NUMBER,22,1,0,Y,"= 1 si présence de séquences bennes (P,R,MB,RO)"
+ORTR,114,ETATNOTE,NUMBER,22,1,0,Y,=1 si présence de lignes dans le fichier NOTE
+ORTR,115,EDTRECEP,VARCHAR2,1,,,Y,EDTRECEP
+ORTR,116,KMSTP,NUMBER,22,6,0,Y,KMSTP
+ORTR,117,DDEV,NUMBER,22,9,0,Y,DDEV
+ORTR,118,AGCE,VARCHAR2,10,,,Y,AGCE
+ORTR,119,CALLOFF,VARCHAR2,64,,,Y,référence Transwide
+ORTR,120,TTR,VARCHAR2,64,,,Y,référence Transwide
+ORTR,121,TYP2_CST,VARCHAR2,3,,,Y,"statut de la commande. Le code statut permet identifier une action, ou de donner une signification particulière à une commande. ce code est géré par l'utilisateur et ne déclenche pas d'évennemet particulier. "
+ORTR,122,REFOMP,VARCHAR2,128,,,Y,REFOMP
+ORTR,123,CHKKMSTA,NUMBER,22,1,0,Y,"Indique que le kmsta a été modifié manuellement, ""1"" Manuel, ""0"" calcul automatique"
+ORTR,124,AFFAIRE_ID,NUMBER,22,9,0,Y,AFFAIRE_ID
+ORTR,125,CONTRAT2,VARCHAR2,8,,,Y,code contrat
+ORTR,126,SCONTRAT2,VARCHAR2,4,,,Y,code sous-contrat
+ORTR,127,ID_CONTRAT_LIGNE,NUMBER,22,9,0,Y,
+OTSU,1,ORTR,NUMBER,22,9,0,N,no pièce interne
+OTSU,2,DTDOSI,DATE,7,,,Y,date interne de l'OT
+OTSU,3,HDOSI,NUMBER,22,17,9,Y,heure interne de l'OT
+OTSU,4,PORD,VARCHAR2,8,,,Y,code agent preneur d'ordre
+OTSU,5,DORD,VARCHAR2,10,,,Y,code donneur d'ordre
+OTSU,6,TYPC_NCD,VARCHAR2,2,,,Y,"nature du dossier (Cde, Devis, Avoir., HorsT..)"
+OTSU,7,CONTRAT,VARCHAR2,8,,,Y,code contrat
+OTSU,8,REFCDE,VARCHAR2,64,,,Y,référence commande client
+OTSU,9,OT,NUMBER,22,9,0,Y,n° ordre de transport interne
+OTSU,10,TYPC_NTO,VARCHAR2,2,,,Y,"nature technique de l'OT (TE,DE,GL)"
+OTSU,11,TAXA,VARCHAR2,2,,,Y,"taxation (TA=taxable, GR=gratuit)"
+OTSU,12,ACTI,VARCHAR2,12,,,Y,code activité
+OTSU,13,PRST,VARCHAR2,12,,,Y,code prestation
+OTSU,14,REFOT,VARCHAR2,64,,,Y,référence OT
+OTSU,15,TRJT,VARCHAR2,12,,,Y,code trajet type
+OTSU,16,TRJTC,VARCHAR2,10,,,Y,code client du trajet type
+OTSU,17,CLECOME,NUMBER,22,9,0,Y,clé commune première séquence
+OTSU,18,DTCE1,DATE,7,,,Y,date première séquence
+OTSU,19,CLECOMD,NUMBER,22,9,0,Y,clé commune dernière séquence
+OTSU,20,DTCD1,DATE,7,,,Y,date dernière séquence
+OTSU,21,EAN,VARCHAR2,18,,,Y,code produit
+OTSU,22,LIB,VARCHAR2,100,,,Y,libellé produit
+OTSU,23,LIBQTE,VARCHAR2,20,,,Y,quantité commandée (en littéral)
+OTSU,24,SOCF,VARCHAR2,10,,,Y,code société facturante
+OTSU,25,CLT,VARCHAR2,10,,,Y,code client facturable
+OTSU,26,RECEP,VARCHAR2,64,,,Y,n° récépissé
+OTSU,27,SCONTRAT,VARCHAR2,4,,,Y,code sous-contrat
+OTSU,28,AGENU,VARCHAR2,8,,,Y,code agent qui a créé l'OT
+OTSU,29,COLIS,VARCHAR2,1,,,Y,présence d'un colisage O/N
+OTSU,30,CRT,NUMBER,22,1,0,Y,"0/1 (=1 si OT généré en CRT)"
+OTSU,31,NBCHG2,NUMBER,22,2,0,Y,nbre total de chargements
+OTSU,32,NBLIV2,NUMBER,22,2,0,Y,nbre total de livraisons
+OTSU,33,CLDV,NUMBER,22,9,0,Y,code client divers pour l'adresse de facture
+OTSU,34,DTSUP,DATE,7,,,Y,date de suppression de l'OT
+OTSU,35,HSUP,NUMBER,22,17,9,Y,heure de suppression
+OTSU,36,AGENSUP,VARCHAR2,8,,,Y,code agent qui a supprimé l'OT
+OTSU,37,ID_MTFA,NUMBER,22,9,0,Y,Identifiant motif
+OTSU,38,REFOMP,VARCHAR2,128,,,Y,REFOMP
+OTTP,1,OTTP,NUMBER,22,9,0,N,identifiant de la phase
+OTTP,2,ORTR,NUMBER,22,9,0,Y,identifiant de la commande
+OTTP,3,OT,NUMBER,22,9,0,Y,n° OT
+OTTP,4,VOYA,NUMBER,22,9,0,Y,identifiant du voyage
+OTTP,5,ETATV,VARCHAR2,1,,,Y,état du voyage (R) si réalisé
+OTTP,6,KMS,NUMBER,22,5,0,Y,kms distancier de l'OT TP
+OTTP,7,TPS,NUMBER,22,17,9,Y,temps distancier de l'OT TP
+OTTP,8,SEQCE,NUMBER,22,9,0,Y,première séquence de l'OT TP
+OTTP,9,SEQCD,NUMBER,22,9,0,Y,dernière séquence de l'OT TP
+OTTP,10,PARC,VARCHAR2,5,,,Y,code parc (stat ABLO)
+OTTP,11,ETATBO,NUMBER,22,9,0,Y,n° interne du lot du bordereau de crédit associé
+OTTP,12,TIPF,VARCHAR2,12,,,Y,code portefeuille
+OTTP,13,MMEX,VARCHAR2,12,,,Y,code moyen matériel du voyage
+OTTP,14,EXT,VARCHAR2,8,,,Y,code exploitant technique
+OTTP,15,TRAC,VARCHAR2,8,,,Y,code tracteur
+OTTP,16,REMQ,VARCHAR2,8,,,Y,code remorque
+OTTP,17,COND1,VARCHAR2,8,,,Y,code conducteur 1
+OTTP,18,COND2,VARCHAR2,8,,,Y,code conducteur 2
+OTTP,19,EQUI,VARCHAR2,4,,,Y,code équipe
+OTTP,20,AFFRETE,VARCHAR2,10,,,Y,code affrété
+OTTP,21,TAFE,NUMBER,22,9,0,Y,entête facture affrété (non utilisé)
+OTTP,22,ENVP,VARCHAR2,12,,,Y,code enveloppe
+OTTP,23,TYPTP,NUMBER,22,1,0,Y,"type de la phase (0=exploit, 1 = benne TP ABLO,  2 = administratif)"
+OTTP,24,LG,NUMBER,22,2,0,Y,n° d'ordre
+OTTP,25,MTVTDE,NUMBER,22,17,9,Y,montant vente débours (Fam DEB) (ORTR)
+OTTP,26,MTPRV,NUMBER,22,17,9,Y,montant provisions (Fam PRO) (ORTR)
+OTTP,27,MTRE,NUMBER,22,17,9,Y,montant remises (Fam REM) (ORTR)
+OTTP,28,MTRFA,NUMBER,22,17,9,Y,montant R.F.A. (Fam RFA) (ORTR)
+OTTP,29,MTTR,NUMBER,22,17,9,Y,montant transport (ORTR)
+OTTP,30,MTTRH,NUMBER,22,17,9,Y,montant hors transport (ORTR)
+OTTP,31,MTTRA,NUMBER,22,17,9,Y,montant transport assimilé (ORTR)
+OTTP,32,MTNET,NUMBER,22,17,9,Y,montant net client (ORTR)
+OTTP,33,MTACDE,NUMBER,22,17,9,Y,mt  achat debours (Fam DEB) de VOYA réparti
+OTTP,34,MTTRAF,NUMBER,22,17,9,Y,mt affrété du voyage réparti
+OTTP,35,MTACTR,NUMBER,22,17,9,Y,montant achat transport (= cout prévisionnel)
+OTTP,36,ETATCA,VARCHAR2,1,,,Y,=R si phase traitée en ECV et cumulable
+OTTP,37,DTR1,DATE,7,,,Y,date réelle première séquence de la phase
+OTTP,38,DTR2,DATE,7,,,Y,date réelle dernière séquence de la phase
+OTTP,39,VE,VARCHAR2,26,,,Y,ville de la première séquence de la phase
+OTTP,40,VD,VARCHAR2,26,,,Y,ville de la dernière séquence de la phase
+OTTP,41,ZECOE,VARCHAR2,5,,,Y,zone exploitation de la première séquence de la phase
+OTTP,42,ZECOD,VARCHAR2,5,,,Y,zone exploitation de la dernière séquence de la phase
+OTTP,43,REGE,VARCHAR2,5,,,Y,région de la première séquence de la phase
+OTTP,44,REGD,VARCHAR2,5,,,Y,région de la dernière séquence de la phase
+OTTP,45,CPE,VARCHAR2,7,,,Y,code postal de la première séquence de la phase
+OTTP,46,CPD,VARCHAR2,7,,,Y,code postal de la dernière séquence de la phase
+OTTP,47,CLT,VARCHAR2,10,,,Y,code client de l'OT de la phase
+OTTP,48,TARIF,VARCHAR2,8,,,Y,Code tarif affrètement.
+OTTP,49,MTAFP,NUMBER,22,17,9,Y,MTAFP
+OTTP,50,EXCLUCA,NUMBER,22,1,0,Y,EXCLUCA
+OTTP,51,OTTPR,NUMBER,22,9,0,Y,OTTPR
+OTTP,52,REF_OTTP,VARCHAR2,64,,,Y,REF_OTTP
+OTTP,53,REF_VOYA,VARCHAR2,15,,,Y,REF_VOYA
+OTTP,54,KMSTP,NUMBER,22,6,0,Y,KMSTP
+OTTP,55,CHKMANUT,NUMBER,22,1,0,Y,CHKMANUT
+OTTP,56,CHKCAMAN,NUMBER,22,1,0,Y,CHKCAMAN
+OTTP,57,COEFFCAMAN,NUMBER,22,12,9,Y,COEFFCAMAN
+OTTP,58,AGCE,VARCHAR2,10,,,Y,AGCE
+OTTP,59,CO2_PREV,NUMBER,22,6,0,Y,Kg CO2 prévisionnel phase fourni par le calculateur sur la phase (pas de répartition)
+OTTP,60,CO2_CALC,NUMBER,22,6,0,Y,"Kg CO2 prévisionnel voyage fourni par le calculateur éclaté au prorata qte et kms. (qtePhase*kmPhase)/(qteVoyage*kmVoyage). L'unité qté est donnée par le compteur AXI_UR, ou donnée par unité commune à toutes les phases, ou 1 si aucun des deux"
+OTTP,61,CO2_REEL,NUMBER,22,6,0,Y,"Kg CO2 réel du voyage fourni par le mapmatching et éclaté au prorata qte et kms. (qtePhase*kmPhase)/(qteVoyage*kmVoyage). L'unité qté est donnée par le compteur AXI_UR, ou donnée par unité commune à toutes les phases, ou 1 si aucun des deux"
+OTTP,62,PEAGE_PREV,NUMBER,22,6,2,Y,Cout péage prévisionnel fourni par le calculateur  sur la phase (pas de répartition)
+OTTP,63,PEAGE_CALC,NUMBER,22,6,2,Y,"Cout péage réel du voyage fourni par le mapmatching et éclaté au prorata qte et kms. (qtePhase*kmPhase)/(qteVoyage*kmVoyage). L'unité qté est donnée par le compteur AXI_UR, ou donnée par unité commune à toutes les phases, ou 1 si aucun des deux"
+OTTP,64,PEAGE_REEL,NUMBER,22,6,2,Y,"Cout péage réel du voyage fourni par le mapmatching et éclaté au prorata qte et kms. (qtePhase*kmPhase)/(qteVoyage*kmVoyage). L'unité qté est donnée par le compteur AXI_UR, ou donnée par unité commune à toutes les phases, ou 1 si aucun des deux"
+OTTP,65,ECOTAXE_PREV,NUMBER,22,6,2,Y,Cout ecotaxe calculé par le calculateur  sur la phase (pas de répartition)
+OTTP,66,ECOTAXE_CALC,NUMBER,22,6,2,Y,"Cout ecotaxe réel du voyage fourni par le mapmatching et éclaté au prorata qte et kms. (qtePhase*kmPhase)/(qteVoyage*kmVoyage). L'unité qté est donnée par le compteur AXI_UR, ou donnée par unité commune à toutes les phases, ou 1 si aucun des deux"
+OTTP,67,ECOTAXE_REEL,NUMBER,22,6,2,Y,"Cout ecotaxe réel du voyage fourni par le mapmatching et éclaté au prorata qte et kms. (qtePhase*kmPhase)/(qteVoyage*kmVoyage). L'unité qté est donnée par le compteur AXI_UR, ou donnée par unité commune à toutes les phases, ou 1 si aucun des deux"
+OTTP,68,LSTV_STATUT_OTTP,NUMBER,22,9,0,Y,statut de la phase. Lien vers LSTV avec PREF='STATUT_OTTP'
+OTTP,69,OTTP_KMS,NUMBER,22,9,0,Y,kilomètres phase provenant d'un calculateur externe (ORD)
+OTTP,70,ID_GEDMOUV,VARCHAR2,64,,,Y,
+PROD,1,EAN,VARCHAR2,18,,,N,code produit
+PROD,2,DESIGN,VARCHAR2,100,,,Y,libellé
+PROD,3,FM0_APR,VARCHAR2,3,,,Y,famille activité produit
+PROD,4,FM1_APR,VARCHAR2,3,,,Y,sous-famille
+PROD,5,FM0_TPT,VARCHAR2,3,,,Y,famille tarifaire produit
+PROD,6,FM1_TPT,VARCHAR2,3,,,Y,sous-famille
+PROD,7,FM0_SPT,VARCHAR2,3,,,Y,famille stat produit
+PROD,8,FM1_SPT,VARCHAR2,3,,,Y,sous-famille
+PROD,9,ARND,VARCHAR2,2,,,Y,code arrondi
+PROD,10,EMBA,VARCHAR2,6,,,Y,code emballage
+PROD,11,POIDSM,NUMBER,22,17,9,Y,poids moyen par emballage
+PROD,12,VOLM,NUMBER,22,17,9,Y,volume moyen par emballage
+PROD,13,LONGM,NUMBER,22,17,9,Y,longueur moyenne par emballage
+PROD,14,LARGM,NUMBER,22,17,9,Y,largeur moyenne par emballage
+PROD,15,HAUTM,NUMBER,22,17,9,Y,hauteur moyenne par emballage
+PROD,16,FABRIC,VARCHAR2,30,,,Y,libellé de fabrication
+PROD,17,DTAPP,DATE,7,,,Y,date de création
+PROD,18,MOTCLE,VARCHAR2,12,,,Y,motclé
+PROD,19,EAN2,VARCHAR2,13,,,Y,code produit code barre
+PROD,20,UNITE,VARCHAR2,2,,,Y,code unite
+PROD,21,COLIS,VARCHAR2,1,,,Y,produit supportant un colisage O/N (COLI)
+PROD,22,UTPR,VARCHAR2,1,,,Y,produit possédant des unités de taxation O/N (UTPR)
+PROD,23,DANGER,VARCHAR2,1,,,Y,Produit dangereux O/N
+PROD,24,DGONU,VARCHAR2,4,,,Y,Code ONU
+PROD,25,DGCLASSE,VARCHAR2,4,,,Y,Code classe
+PROD,26,DGENUM,VARCHAR2,15,,,Y,Code énumération
+PROD,27,DGINDICE,VARCHAR2,5,,,Y,Code indice
+PROD,28,CAR01,VARCHAR2,1,,,Y,CAR01
+PROD,29,CAR02,VARCHAR2,1,,,Y,CAR02
+PROD,30,CAR03,VARCHAR2,1,,,Y,CAR03
+PROD,31,CAR04,VARCHAR2,1,,,Y,CAR04
+PROD,32,CAR05,VARCHAR2,1,,,Y,CAR05
+PROD,33,CAR06,VARCHAR2,1,,,Y,CAR06
+PROD,34,CAR07,VARCHAR2,1,,,Y,CAR07
+PROD,35,CAR08,VARCHAR2,1,,,Y,CAR08
+PROD,36,CAR09,VARCHAR2,1,,,Y,CAR09
+PROD,37,CAR10,VARCHAR2,1,,,Y,CAR10
+PROD,38,CAR11,VARCHAR2,1,,,Y,CAR11
+PROD,39,CAR12,VARCHAR2,1,,,Y,CAR12
+PROD,40,CAR13,VARCHAR2,1,,,Y,CAR13
+PROD,41,CAR14,VARCHAR2,1,,,Y,CAR14
+PROD,42,CAR15,VARCHAR2,1,,,Y,CAR15
+PROD,43,CAR16,VARCHAR2,1,,,Y,CAR16
+PROD,44,SECABLE,VARCHAR2,1,,,Y,SECABLE
+PROD,45,TYP2_PAL,VARCHAR2,2,,,Y,TYP2_PAL
+PROD,46,UNPAL,NUMBER,22,7,2,Y,Nombre d'unités par palettes
+PROD,47,COULEUR,NUMBER,22,12,0,Y,COULEUR
+PROD,48,UTILE,VARCHAR2,1,,,Y,UTILE
+PROD,49,COD_GRPROD,VARCHAR2,13,,,Y,COD_GRPROD
+PROD,50,ADEMEACH,VARCHAR2,10,,,Y,code ADEMe pour achat (gestion dechets)
+PROD,51,ADEMEACHDESC,VARCHAR2,2000,,,Y,ADEMEACHDESC
+PROD,52,ADEMEVTE,VARCHAR2,10,,,Y,code ADEME pour vente (gestion dechets)
+PROD,53,ADEMEVTEDESC,VARCHAR2,2000,,,Y,ADEMEVTEDESC
+PROD,54,EWCCODE,VARCHAR2,8,,,Y,code EWC (gestion dechets : European Waste Code)
+PROD,55,CONV_BALE,VARCHAR2,64,,,Y,Code du déchet au sens de la convention de bâle
+PROD,56,OCDE,VARCHAR2,8,,,Y,"Type de déchet au sens OCDE. Ex : Déchets de métaux et leurs alliages sous forme métallique, non susceptible de dispersion"
+PROD,57,IS_TRASH,NUMBER,22,1,0,Y,est un déchet 
+PROD,58,BSD,VARCHAR2,1,,,Y,Détermine si le BSD (Bordereau de suivi des dechets) est obligatoire (O/N)
+PROD,59,DESIGN_DECHET,VARCHAR2,128,,,Y,Désignation du déchet
+PROD,60,CONSIST_DECHET,VARCHAR2,1,,,Y,"Consistance du déchet ("""", ""L"", ""S"", ""G"", pour Indeterminé, Liquide, Solide, Gazeux)"
+PROD,61,CONTRAINTES,VARCHAR2,64,,,Y,Valeurs des contraintes Axiodis.
+PROD,62,IDTF,VARCHAR2,32,,,Y,
+PROD,63,GENERER_CBARRE,VARCHAR2,1,,,Y,
+PROD,64,LAVAGE_NECESSAIRE,NUMBER,22,1,0,N,"Booleen, indique si un lavage est nécessaire pour le produit"
+PROD,65,ORDRE_AFFICHAGE,NUMBER,22,4,0,Y,Ordre d'affichage dans Rayonnance
+PROD,66,QTEDEF,NUMBER,22,17,9,Y,"Quantité par défaut, exprimée dans l'unité du produit (utilisé en ajout de commande)"
+PROD,67,CAT_TECHNIQUE,VARCHAR2,12,,,Y,Catégorie technique
+PRST,1,PRST,VARCHAR2,12,,,N,code prestation
+PRST,2,LIB,VARCHAR2,25,,,Y,libellé
+PRST,3,FM0_APT,VARCHAR2,3,,,Y,famille activité prestation
+PRST,4,FM1_APT,VARCHAR2,3,,,Y,sous-famille
+PRST,5,EAN,VARCHAR2,18,,,Y,code produit
+PRST,6,ACTI,VARCHAR2,12,,,Y,code activité
+PRST,7,LIBT1,VARCHAR2,75,,,Y,libellé technique 1
+PRST,8,LIBT2,VARCHAR2,75,,,Y,libellé technique 2
+PRST,9,MMEX,VARCHAR2,12,,,Y,code moyen matériel
+PRST,10,EQUI,VARCHAR2,4,,,Y,code équipe
+PRST,11,FM0_TRF,VARCHAR2,3,,,Y,famille tarifaire prestation
+PRST,12,FM1_TRF,VARCHAR2,3,,,Y,sous-famille
+PRST,13,UTILE,VARCHAR2,1,,,Y,code prestation utilisée O/N
+SEQC,1,SEQC,NUMBER,22,9,0,N,identifiant de la sequence
+SEQC,2,OT,NUMBER,22,9,0,Y,n° OT (0 si RC ou RL)
+SEQC,3,OTP,NUMBER,22,9,0,Y,identifiant commande  (0 si RC ou RL)
+SEQC,4,OTTP,NUMBER,22,9,0,Y,identifiant de la phase
+SEQC,5,OTS,NUMBER,22,9,0,Y,identifiant commande DE [DEPRECATED] (0 si RC ou RL)
+SEQC,6,OTAP,NUMBER,22,9,0,Y,identifiant commande 
+SEQC,7,LGP,NUMBER,22,3,0,Y,n° ligne OT TE
+SEQC,8,LGS,NUMBER,22,3,0,Y,n° ligne OT DE ou GL
+SEQC,9,LGTP,NUMBER,22,4,0,Y,n° ligne OT TP
+SEQC,10,LGV,NUMBER,22,4,0,Y,n °ligne voyage
+SEQC,11,SOC,VARCHAR2,10,,,Y,code société exp ou dest
+SEQC,12,PTLG,VARCHAR2,10,,,Y,code point logistique
+SEQC,13,CLTPT,VARCHAR2,10,,,Y,code client du ptlog
+SEQC,14,CP,VARCHAR2,7,,,Y,code postal
+SEQC,15,VILLE,VARCHAR2,26,,,Y,ville
+SEQC,16,CLECOM,NUMBER,22,9,0,Y,clé commune
+SEQC,17,PAYS,NUMBER,22,3,0,Y,code pays
+SEQC,18,REGION,VARCHAR2,5,,,Y,code région
+SEQC,19,ACTV,VARCHAR2,3,,,Y,code action sur le ptlog
+SEQC,20,ENS1,VARCHAR2,40,,,Y,nom du lieu
+SEQC,21,DTC1,DATE,7,,,Y,date client au plus tôt
+SEQC,22,HC1,NUMBER,22,17,9,Y,heure client au plus tôt
+SEQC,23,DTC2,DATE,7,,,Y,date client au plus tard
+SEQC,24,HC2,NUMBER,22,17,9,Y,heure client au plus tard
+SEQC,25,DTR1,DATE,7,,,Y,date réelle arrivée sur site
+SEQC,26,HR1,NUMBER,22,17,9,Y,heure réelle arrivée sur site
+SEQC,27,DTR2,DATE,7,,,Y,date réelle départ du site
+SEQC,28,HR2,NUMBER,22,17,9,Y,heure réelle départ du site
+SEQC,29,DTP,DATE,7,,,Y,date prévue
+SEQC,30,HP,NUMBER,22,17,9,Y,heure prévue
+SEQC,31,TYPC_NCH,VARCHAR2,2,,,Y,type contrainte horaire
+SEQC,32,TPSAT,NUMBER,22,17,9,Y,temps attente
+SEQC,33,TPSAC,NUMBER,22,17,9,Y,temps action
+SEQC,34,ETATC,VARCHAR2,1,,,Y,"état commande (=V si seqc créée depuis retour du voyage 277,333)"
+SEQC,35,KCPT,NUMBER,22,7,0,Y,compteur kilométrique
+SEQC,36,ALRE,VARCHAR2,1,,,Y,(A)ller ou (R)etour
+SEQC,37,VOYA,NUMBER,22,9,0,Y,n° voyage
+SEQC,38,LIBQTER,VARCHAR2,20,,,Y,libellé quantité réelle
+SEQC,39,ZECO,VARCHAR2,5,,,Y,code zone économique
+SEQC,40,ZGEO,VARCHAR2,5,,,Y,code zone géographique
+SEQC,41,ETATV,VARCHAR2,1,,,Y,"état du voyage (P=pointé, R=réalisé, V=insertion en 177 ou action V depuis 100)"
+SEQC,42,RDV,VARCHAR2,15,,,Y,n° rendez-vous
+SEQC,43,ZTAX,VARCHAR2,5,,,Y,code zone de taxation
+SEQC,44,LIBQTE,VARCHAR2,20,,,Y,libellé quantite commande
+SEQC,45,TITREPF,VARCHAR2,12,,,Y,code titre portefeuille
+SEQC,46,SEQCPES,NUMBER,22,9,0,Y,n° séquence de pesage rattachée
+SEQC,47,EAN,VARCHAR2,18,,,Y,code produit si mélange
+SEQC,48,BONPES,VARCHAR2,64,,,Y,n° bon de pesage
+SEQC,49,FM0_BEN,VARCHAR2,8,,,Y,code benne déposée
+SEQC,50,FM0_BEN2,VARCHAR2,8,,,Y,code benne reprise
+SEQC,51,KCPT2,NUMBER,22,7,0,Y,compteur kilométrique de départ du site
+SEQC,52,ADR1,VARCHAR2,40,,,Y,nom de la rue
+SEQC,53,TPSD,NUMBER,22,17,9,Y,temps à déduire
+SEQC,54,ETATBENNE,NUMBER,22,1,0,Y,"0/1 (= 1 si séquence de benne liée à HMBE)"
+SEQC,55,ETATPS,NUMBER,22,1,0,Y,"0/1 (= 1 si séquence lié à un pesage sélectif PRPE)"
+SEQC,56,ETATLTG,NUMBER,22,1,0,Y,"0/1 (=1 si séquence possède un litige dans LTGO)"
+SEQC,57,LIBQTED,VARCHAR2,30,,,Y,LIBQTED
+SEQC,58,SEQCR,NUMBER,22,9,0,Y,SEQCR
+SEQC,59,ZONE_ID,NUMBER,22,9,0,Y,ZONE_ID
+SEQC,60,ECHPAL,VARCHAR2,1,,,Y,Echange palette O/N
+SEQC,61,CONTACT,VARCHAR2,64,,,Y,nom de la personne qui signe le BL ou autre document sur la dalle
+SEQC,62,REF1,VARCHAR2,64,,,Y,Référence 1 (autorisation ou bon de livraison)
+SEQC,63,REF2,VARCHAR2,64,,,Y,Référence 2 (compte de chargement)
+SEQC,64,NOMC,VARCHAR2,64,,,Y,Nom du conducteur
+SEQC,65,REFUSC,VARCHAR2,1,,,Y,Refus de signer de la part du conducteur
+SEQC,66,NOMR,VARCHAR2,64,,,Y,Nom du receptionnaire
+SEQC,67,REFUSR,VARCHAR2,1,,,Y,Refus de signer de la part du receptionnaire
+SEQC,68,MAILR,VARCHAR2,64,,,Y,Mail du receptionnaire
+SEQC,69,GROUPE,NUMBER,22,9,0,Y,Groupe
+SEQC,70,DATEBUTOIR,DATE,7,,,Y,Date butoir de livraison
+SEQC,71,CHKDTPLANNING,NUMBER,22,1,0,Y,Indique si la date dtr1 a été modifiée pour planification dans une tournée
+SEQC,72,SEQC_KMS,NUMBER,22,9,0,Y,kilométre depuis la séquence précédente dans le voyage 
+SEQC,73,CODESECRET,VARCHAR2,64,,,Y,
+SEQC,74,ETAT_VALIDATION_QTE_REELLE,VARCHAR2,1,,,Y,Etat validé des quantités de la séquence: Oui ou Non
+SEQC,75,FUSEAU,VARCHAR2,12,,,Y,
+TAXD,1,ORTR,NUMBER,22,9,0,N,n° interne OT
+TAXD,2,TAXE,NUMBER,22,9,0,N,n° interne préfact
+TAXD,3,TAXD,NUMBER,22,9,0,N,n° ligne interne
+TAXD,4,FRNT,VARCHAR2,10,,,Y,code fourniture
+TAXD,5,OT,NUMBER,22,9,0,Y,n° OT
+TAXD,6,LG,NUMBER,22,3,0,Y,n° ligne
+TAXD,7,LG2,NUMBER,22,3,0,Y,LG2
+TAXD,8,FM0_FRT,VARCHAR2,3,,,Y,famille fourniture
+TAXD,9,FM1_FRT,VARCHAR2,3,,,Y,sous-famille
+TAXD,10,GENE,VARCHAR2,5,,,Y,code génération de libellé
+TAXD,11,NATLG,VARCHAR2,1,,,Y,"nature ligne (F)acture, (C)lient, (R)emise, (M)anuelle"
+TAXD,12,AFAC,VARCHAR2,1,,,Y,à facturer O/N
+TAXD,13,EDITE,VARCHAR2,1,,,Y,à éditer O/N
+TAXD,14,REEL,VARCHAR2,1,,,Y,réel O/N
+TAXD,15,GERE,VARCHAR2,1,,,Y,géré O/N
+TAXD,16,ASML,VARCHAR2,1,,,Y,assimilé O/N
+TAXD,17,QTE,NUMBER,22,17,9,Y,quantité
+TAXD,18,PU,NUMBER,22,17,9,Y,prix unitaire
+TAXD,19,MTHT,NUMBER,22,13,2,Y,montant ht
+TAXD,20,MTACH,NUMBER,22,13,2,Y,montant ht achat
+TAXD,21,CDTVA,NUMBER,22,2,0,Y,code tva
+TAXD,22,UNITE,VARCHAR2,2,,,Y,code unité
+TAXD,23,ICG,VARCHAR2,16,,,Y,imputation compta générale
+TAXD,24,ICA,VARCHAR2,16,,,Y,imputation compta analytique
+TAXD,25,TARIF,VARCHAR2,8,,,Y,code tarif
+TAXD,26,LIB,VARCHAR2,75,,,Y,libellé
+TAXD,27,FAC,NUMBER,22,10,0,Y,n° facture éditée
+TAXD,28,TRIFAC,VARCHAR2,40,,,Y,n° ligne de classement dans la facture
+TAXD,29,TYPC_NCU,VARCHAR2,2,,,Y,"nature du cumul (RE, TO, DN, DT)"
+TAXD,30,NIVCUM,NUMBER,22,1,0,Y,niveau d'édition de la ligne (code niveau)
+TAXD,31,NIVORD,NUMBER,22,2,0,Y,niveau d'ordonnancement dans le tri
+TAXD,32,OTGE,NUMBER,22,9,0,Y,n° interne OT générateur de la ligne
+TAXD,33,GENE_NTO,VARCHAR2,2,,,Y,nature de l'OT en génératin de libellé
+TAXD,34,DTACTS,DATE,7,,,Y,date de la ligne en facturation manuelle
+TAXD,35,ETATC,VARCHAR2,1,,,Y,un commentaire existe dans CMLF O/N
+TAXD,36,DEVISE,VARCHAR2,3,,,Y,code devise
+TAXD,37,FIXING,NUMBER,22,17,9,Y,fixing
+TAXD,38,SUSTAX,VARCHAR2,1,,,Y,suspension de taxe O/N
+TAXD,39,ENCAIS,VARCHAR2,1,,,Y,encaissement O/N
+TAXD,40,PURUP,VARCHAR2,1,,,Y,PURUP
+TAXD,41,ICGGES,VARCHAR2,16,,,Y,ICGGES
+TAXD,42,ETATICG,NUMBER,22,1,0,Y,ETATICG
+TAXD,43,TAXE_FROM,NUMBER,22,9,0,Y,No de préfacture origine dans le cas d'un split de facture
+TAXD,44,TAXEG,NUMBER,22,9,0,Y,N° taxe d'origine pour indiquer les lignes provenant d'un avoir dans la table lignes de facture (TAXD)
+TAXD,45,TXREM,NUMBER,22,17,9,Y,taux de remise
+TAXD,46,MTBASEREM,NUMBER,22,17,9,Y,montant utilisé pour le calcul de la remise
+TAXE,1,TAXE,NUMBER,22,9,0,N,n° interne préfact
+TAXE,2,CNUT,NUMBER,22,3,0,Y,"24 = pré-fat, 25 = facture, 26 = avoir, 27 = avoir interne (facture electronique)"
+TAXE,3,PTRI,VARCHAR2,5,,,Y,code ptri
+TAXE,4,CLT,VARCHAR2,10,,,Y,code client
+TAXE,5,FAC,NUMBER,22,10,0,Y,n° facture éditée
+TAXE,6,PRUP,VARCHAR2,5,,,Y,code rupture
+TAXE,7,MODRGT,NUMBER,22,2,0,Y,mode de réglement
+TAXE,8,DELRGT,NUMBER,22,6,0,Y,délai de réglement
+TAXE,9,DTFCT,DATE,7,,,Y,date de facture
+TAXE,10,DTPRF,DATE,7,,,Y,date de préfact
+TAXE,11,PFET,VARCHAR2,8,,,Y,code présentation de facture
+TAXE,12,SOCF,VARCHAR2,10,,,Y,code société facturante
+TAXE,13,PLTP,VARCHAR2,5,,,Y,code lettre type
+TAXE,14,ETAT,VARCHAR2,1,,,Y,"(E)ditée, (P)rêt pour batch édition"
+TAXE,15,OBSFC,VARCHAR2,75,,,Y,observation de facture
+TAXE,16,TXCD,NUMBER,22,3,0,Y,code texte bas de facture
+TAXE,17,MTNET,NUMBER,22,13,2,Y,montant net ht de la facture
+TAXE,18,ETATV,VARCHAR2,1,,,Y,ETATV
+TAXE,19,ETATM,VARCHAR2,1,,,Y,facture manuelle O/N
+TAXE,20,MTTTC,NUMBER,22,13,2,Y,montant ttc
+TAXE,21,LOTEDT,NUMBER,22,9,0,Y,n° lot édition batch
+TAXE,22,LPAJ,VARCHAR2,5,,,Y,lcode liste des pièces à joindre
+TAXE,23,NBROT,NUMBER,22,6,0,Y,nbre d'OT dans la facture
+TAXE,24,DVFCT,VARCHAR2,3,,,Y,code devise facture
+TAXE,25,DVSCT,VARCHAR2,3,,,Y,code devise société facturante
+TAXE,26,FXFCT,NUMBER,22,17,9,Y,fixing devise facture
+TAXE,27,FXSCT,NUMBER,22,17,9,Y,fixing devise société facturante
+TAXE,28,MTEXO,NUMBER,22,13,2,Y,montant exo
+TAXE,29,MTTVA,NUMBER,22,13,2,Y,montant tva
+TAXE,30,MTSTAX,NUMBER,22,13,2,Y,montant en suspension de taxe
+TAXE,31,FAC_CLT,VARCHAR2,10,,,Y,code client à facturer
+TAXE,32,RGT_CLT,VARCHAR2,10,,,Y,code client qui règle
+TAXE,33,RCPFA,VARCHAR2,8,,,Y,code résultat du code périodicité
+TAXE,34,VFTRF,VARCHAR2,1,,,Y,V/F (=V si transférée en compta)
+TAXE,35,DTTRF,DATE,7,,,Y,date dernière interace comptable
+TAXE,36,ACTI,VARCHAR2,12,,,Y,code activité
+TAXE,37,ENCAIS,VARCHAR2,1,,,Y,encaissée O/N
+TAXE,38,ICG,VARCHAR2,16,,,Y,compte comptable client
+TAXE,39,CLDV,NUMBER,22,9,0,Y,n° client divers
+TAXE,40,DTENV,DATE,7,,,Y,date d'envoi de la facture
+TAXE,41,TYPTP,NUMBER,22,1,0,Y,"Facture de type TP = 1, Standard = 0"
+TAXE,42,ISSPLIT,NUMBER,22,1,0,Y,ISSPLIT
+TAXE,43,ISMANDATE,NUMBER,22,1,0,Y,"1 : facture rapprochée avec la facture du client émise par lui
+"
+TAXE,44,COMMENTAIRE,CLOB,4000,,,Y,COMMENTAIRE
+TAXE,45,ID_PREFIXE,NUMBER,22,2,0,Y,
+TAXE,46,FE_CADRE_FACTURATION,VARCHAR2,2,,,Y,"Code du cadre de facturation pour la facture électronique (lié à BT-23, /Invoice /cbc:ProfileID)"
+TAXE,47,FE_ADRESSE_VENDEUR,VARCHAR2,125,,,Y,"Adresse électronique du vendeur pour la facture électronique (lié à BT-34, /Invoice /cac:AccountingSupplierParty /cac:Party /cbc:EndpointID)"
+TAXE,48,FE_ADRESSE_ACHETEUR,VARCHAR2,125,,,Y,"Adresse électronique de l'acheteur pour la facture électronique (lié à BT-49, /Invoice /cac:AccountingCustomerParty /cac:Party /cbc:EndpointID)"
+TAXE,49,FE_ADRESSE_PAYEUR,VARCHAR2,125,,,Y,"Adresse électronique du payeur pour la facture électronique (lié à EXT-FR-FE-52, /Invoice /cac:PaymentMeans /cac:PaymentMandate /cac:PayerParty /cbc:EndpointID)"
+TAXE,50,FE_ADRESSE_FACTURE,VARCHAR2,125,,,Y,"Adresse électronique du destinataire (facturé à) pour la facture électronique (lié à EXT-FR-FE-98, /Invoice /cac:AccountingCustomerParty /cac:Party /cac:ServiceProviderParty /cac:Party /cbc:EndpointID)"
+TAXE,51,INVOICE_ID,VARCHAR2,36,,,Y,UUID Sinari Network retourne par POST /api/v1/invoice/e-invoicing
+TAXE,52,FE_TYPE_FACTURE,VARCHAR2,3,,,Y,"Code du type de la facture pour la facture électronique (UNTDID 1001, lié à BT-3, /Invoice /cbc:InvoiceTypeCode)"
+TAXE,53,FE_REF_ACHETEUR,VARCHAR2,100,,,Y,Référence de l'acheteur pour la facture électronique (correspond à la balise BT-10 /Invoice/cbc:BuyerReference)
+TAXE,54,FE_TYPE_ADRESSE_VENDEUR,VARCHAR2,4,,,Y,"Type de l'adresse électronique VENDEUR; si vide, la valeur 0225 sera utilisée (lié à BT-34-1, /Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID/@schemeID)"
+TAXE,55,FE_TYPE_ADRESSE_ACHETEUR,VARCHAR2,4,,,Y,"Type de l'adresse électronique ACHETEUR; si vide, la valeur 0225 sera utilisée (lié à BT-49-1, /Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID/@schemeID"
+TAXE,56,FE_TYPE_ADRESSE_PAYEUR,VARCHAR2,4,,,Y,"Type de l'adresse électronique PAYEUR; si vide, la valeur 0225 sera utilisée (lié à EXT-FR-FE-53, /Invoice/cac:PaymentMeans/cac:PaymentMandate/cac:PayerParty/cbc:EndpointID/@schemeID"
+TAXE,57,FE_TYPE_ADRESSE_FACTURE,VARCHAR2,4,,,Y,"Type de l'adresse électronique FACTURE; si vide, la valeur 0225 sera utilisée (lié à EXT-FR-FE-99, /Invoice/cac:AccountingCustomerParty/cac:Party/cac:ServiceProviderParty/cac:Party/cbc:EndpointID/@schemeID"
+TAXE,58,FE_EXIGIBILITE_TVA,VARCHAR2,3,,,Y,"Code exigibilité de la TVA: 432 pour l'encaissement, 3 pour le débit (lié à BT-8, /Invoice /cac:InvoicePeriod /cbc:DescriptionCode)"
+TAXE,59,SOCREC,VARCHAR2,10,,,Y,code société recouvrement (voir CLTS_FACTOR)
+TAXE,60,TECHNICAL_STATUS,VARCHAR2,30,,,Y,Statut retourné par Sinari network lors de l’intégration de l'UBL par la PA
+TAXE,61,CODE_STATUT_TECHNIQUE,NUMBER,22,3,0,Y,Code du statut retourné par Sinari network lors de l’intégration de l'UBL par la PA
+TAXE,62,AVOIR,NUMBER,22,9,0,Y,"Numéro de la taxe d'avoir associée ou, dans le cas d'un avoir, numéro de la taxe de la facture d'origine"
+VOYA,1,KMSCNRA,NUMBER,22,5,0,Y,Kms à vide TRO
+VOYA,2,NATIONAL,VARCHAR2,1,,,Y,National O/N
+VOYA,3,VOYA,NUMBER,22,9,0,N,identifiant du voyage
+VOYA,4,EXT,VARCHAR2,8,,,Y,code exploitant technique
+VOYA,5,ACTI,VARCHAR2,12,,,Y,code activité
+VOYA,6,TYPC_VOY,VARCHAR2,2,,,Y,type de voyage
+VOYA,7,AFFRETE,VARCHAR2,10,,,Y,code affrété
+VOYA,8,TRAC,VARCHAR2,8,,,Y,code tracteur
+VOYA,9,REMQ,VARCHAR2,8,,,Y,code remorque
+VOYA,10,COND1,VARCHAR2,8,,,Y,code conducteur 1
+VOYA,11,COND2,VARCHAR2,8,,,Y,code conducteur 2
+VOYA,12,EQUI,VARCHAR2,4,,,Y,code équipe
+VOYA,13,DT1,DATE,7,,,Y,date réelle d'arrivée sur site
+VOYA,14,DT2,DATE,7,,,Y,date
+VOYA,15,H1,NUMBER,22,17,9,Y,Heure
+VOYA,16,H2,NUMBER,22,17,9,Y,Heure
+VOYA,17,KCPT1,NUMBER,22,7,0,Y,kms compteur du tracteur
+VOYA,18,KCPT2,NUMBER,22,7,0,Y,kms compteur du tracteur
+VOYA,19,CP1,VARCHAR2,7,,,Y,code postal
+VOYA,20,CP2,VARCHAR2,7,,,Y,code postal
+VOYA,21,V1,VARCHAR2,26,,,Y,Ville
+VOYA,22,V2,VARCHAR2,26,,,Y,Ville
+VOYA,23,ZECO1,VARCHAR2,5,,,Y,code zone économique
+VOYA,24,ZECO2,VARCHAR2,5,,,Y,code zone économqiue
+VOYA,25,ZGEO1,VARCHAR2,5,,,Y,code zone géographique
+VOYA,26,ZGEO2,VARCHAR2,5,,,Y,code zone géographique
+VOYA,27,REG1,VARCHAR2,5,,,Y,code région
+VOYA,28,REG2,VARCHAR2,5,,,Y,code région
+VOYA,29,CLECOM1,NUMBER,22,9,0,Y,clé de la commune
+VOYA,30,CLECOM2,NUMBER,22,9,0,Y,clé de la commune
+VOYA,31,OT,NUMBER,22,9,0,Y,n° OT (si unique dans voyage)
+VOYA,32,ORTR,NUMBER,22,9,0,Y,n° OT interne (si unique dans voyage)
+VOYA,33,TYPLOT,VARCHAR2,5,,,Y,TYPLOT
+VOYA,34,ETAT,VARCHAR2,1,,,Y,"(R) si réalisé, (N) sinon"
+VOYA,35,PD,VARCHAR2,1,,,Y,"(P)rovisoire, (A)ffecté, (D)éfinitif, (R)éalisé"
+VOYA,36,TXCD,NUMBER,22,3,0,Y,code texte pré-défini (bas de voyage)
+VOYA,37,TXCD2,NUMBER,22,3,0,Y,code texte pré-défini (haut du voyage)
+VOYA,38,SOC,VARCHAR2,10,,,Y,code société qui réalise le voyage
+VOYA,39,KMSDET,NUMBER,22,5,0,Y,total kms détour
+VOYA,40,KMSV,NUMBER,22,5,0,Y,total kms à vide
+VOYA,41,TPSCOND,NUMBER,22,17,9,Y,temps total de conduite
+VOYA,42,FRAIS,NUMBER,22,12,2,Y,montant total des frais
+VOYA,43,SEQCP,NUMBER,22,9,0,Y,no dernière séquence pointée
+VOYA,44,ETATPFV,NUMBER,22,1,0,Y,"0/1 (=1 si présence en portefeuille de voyage (pd = A,'))"
+VOYA,45,PRST,VARCHAR2,12,,,Y,code prestation
+VOYA,46,MMEX,VARCHAR2,12,,,Y,code moyen matériel d'exploitation
+VOYA,47,TYPC_NCH,VARCHAR2,2,,,Y,nature de contrainte horaire
+VOYA,48,ETATT,VARCHAR2,1,,,Y,état taxation du voyage
+VOYA,49,SEQC1,NUMBER,22,9,0,Y,n° interne de la première séquence du voyage
+VOYA,50,SEQC2,NUMBER,22,9,0,Y,n° interne de la dernière sequence du voyage
+VOYA,51,ETATPLN,NUMBER,22,1,0,Y,"0/1 (=1 si le voyage n'est plus visible en planning PLN (le voyage suivant est 'D' ou 'R'))"
+VOYA,52,AGENU,VARCHAR2,8,,,Y,code agent qui a validé la réalisation du voyage
+VOYA,53,FM0_ACT,VARCHAR2,3,,,Y,famille technique de l'activité du voyage
+VOYA,54,FM1_ACT,VARCHAR2,3,,,Y,sous-famille
+VOYA,55,NBJV,NUMBER,22,17,9,Y,nbre de jours total du voyage
+VOYA,56,NBJF,NUMBER,22,17,9,Y,nbre de jours fériés
+VOYA,57,NBJIMP1,NUMBER,22,17,9,Y,nbre de jours improductifs «confort»
+VOYA,58,NBJIMP2,NUMBER,22,17,9,Y,nbre de jours improductifs «technique»
+VOYA,59,NBJIMP3,NUMBER,22,17,9,Y,nbre de jours improductifs «véhicule occasion»
+VOYA,60,NBJPRO,NUMBER,22,17,9,Y,nbre de jours productifs (total - fériés - improd.)
+VOYA,61,SEQCIMP,NUMBER,22,1,0,Y,"01/ (=1 s'il existe une séquence improd.)"
+VOYA,62,NBJIMP,NUMBER,22,17,9,Y,nbre de jours total improductifs
+VOYA,63,TITREPF,VARCHAR2,12,,,Y,code titre du portefeuille
+VOYA,64,MMEXN,VARCHAR2,12,,,Y,code moyen matériel nécessaire
+VOYA,65,ETATF,VARCHAR2,1,,,Y,Etat de facturation du voyage
+VOYA,66,TARIF,VARCHAR2,8,,,Y,Code tarif lié au voyage
+VOYA,67,TYPC_PFA,VARCHAR2,2,,,Y,Code périodicité rattaché au voyage
+VOYA,68,BENNE,NUMBER,22,1,0,Y,"0/1 (= 1 si présence de benne dans le voyage)"
+VOYA,69,ENVP,VARCHAR2,12,,,Y,code enveloppe
+VOYA,70,TAFE,NUMBER,22,9,0,Y,n° entête prefacturation affrété
+VOYA,71,PROV,NUMBER,22,1,0,Y,"0/1 (=1 si voyage provisoire créé en planning)"
+VOYA,72,MTACDE,NUMBER,22,17,9,Y,mt achat débours (Fam DEB) (CONS)
+VOYA,73,MTTRAF,NUMBER,22,17,9,Y,montant transport de l'affrété du voyage
+VOYA,74,RCPFA,VARCHAR2,8,,,Y,Code de rupture de pre-facturation  sur périodicité
+VOYA,75,SUSTAX,VARCHAR2,1,,,Y,Code suspension de taxe Oui ou Non
+VOYA,76,MTACTR,NUMBER,22,17,9,Y,montant achat transport
+VOYA,77,MTNET,NUMBER,22,17,9,Y,montant net vente des phases d'OT
+VOYA,78,COUTP,NUMBER,22,17,9,Y,cout prévisionnel du voyage
+VOYA,79,MTTRAS,NUMBER,22,17,9,Y,montant transport de l'associé du voyage
+VOYA,80,KMS,NUMBER,22,7,0,Y,kms total réel du voyage
+VOYA,81,KMST,NUMBER,22,5,0,Y,kms total théorique du voyage
+VOYA,82,TPS,NUMBER,22,17,9,Y,temps total réel du voyage
+VOYA,83,TPST,NUMBER,22,17,9,Y,temps total théorique du voyage
+VOYA,84,TPSAT,NUMBER,22,17,9,Y,temps d'attente total du voyage
+VOYA,85,TPSAC,NUMBER,22,17,9,Y,temps d'action total du voyage
+VOYA,86,TYPTP,NUMBER,22,1,0,Y,"01/  (= 1 si voyage de type Travaux Publics)"
+VOYA,87,NBHAV,NUMBER,22,17,9,Y,nbre d'heures restant au conducteur avant  voyage
+VOYA,88,NBHAP,NUMBER,22,17,9,Y,nbre d'heures restant au conducteur après voyage
+VOYA,89,ETATCUM,VARCHAR2,1,,,Y,=R si cumulé
+VOYA,90,ETATCA,VARCHAR2,1,,,Y,=R si éclatement des ca réalisé
+VOYA,91,SEQCPB,NUMBER,22,9,0,Y,no de la sequence d'alerte
+VOYA,92,KMSCNR,NUMBER,22,5,0,Y,total kms CNR
+VOYA,93,ETATM,NUMBER,22,1,0,Y,"0/1 (= 1 si présence de moyens dans DMMV)"
+VOYA,94,REFVOY,VARCHAR2,64,,,Y,référence du voyage
+VOYA,95,ETATNOTE,NUMBER,22,1,0,Y,"0/1 (= 1 si présence de lignes dans fichier NOTE)"
+VOYA,96,ETATMIS,NUMBER,22,1,0,Y,"0/1 (= 1 si ordre de mission éditée)"
+VOYA,97,ETATLTG,NUMBER,22,1,0,Y,"0/1 (= 1 si voyage possède des séquences avec litiges)"
+VOYA,98,CONFAFF,VARCHAR2,1,,,Y,confirmation affrètement.
+VOYA,99,KMSVA,NUMBER,22,5,0,Y,kms à vide d'approche
+VOYA,100,COUTT,NUMBER,22,17,2,Y,Coût de la traction
+VOYA,101,FCOUT,VARCHAR2,12,,,Y,Code de la formule de coût
+VOYA,102,TPSVA,NUMBER,22,17,9,Y,TPSVA
+VOYA,103,CHKTAXEPHASE,NUMBER,22,1,0,Y,CHKTAXEPHASE
+VOYA,104,TPSV,NUMBER,22,5,2,Y,Temps à vide suivant la regle d’attribution des kilométrage à vide
+VOYA,105,AGCE,VARCHAR2,10,,,Y,AGCE
+VOYA,106,VTET,NUMBER,22,9,0,Y,Or source du voyage improductif généré dans le planning
+VOYA_PB,1,ID,NUMBER,22,9,0,N,Identifiant du problème. Alimenté par le séquenceur SEQ_ID_VOYAPB
+VOYA_PB,2,AGEN,VARCHAR2,8,,,Y,code agent
+VOYA_PB,3,VOYA,NUMBER,22,9,0,N,Code du voyage auquel le problème est lié
+VOYA_PB,4,SEQC,NUMBER,22,9,0,Y,Code de la séquence sur laquelle le problème a eu lieu.
+VOYA_PB,5,LSTV_VOYA_PB,NUMBER,22,9,0,N,Type du problème. Les types du problème seront stockés dans la table LSTV avec PREF = VOYA_PB
+VOYA_PB,6,DESCRIPTION,CLOB,4000,,,Y,Description du problème.
+VOYA_PB,7,ETAT,NUMBER,22,2,0,Y,"Etat du problème :
+0 : non traité (valeur par défaut à l’insertion du problème)
+1 : traité/masqué"
+VOYA_PB,8,CODE_AGEN,VARCHAR2,8,,,Y,Code de l’utilisateur qui a mis à jour l’état (ou code de l’utilisateur qui a créé le problème).
+VOYA_PB,9,DATE_MAJ,DATE,7,,,Y, Date/heure de mise à jour de l’état (ou date de création) 
