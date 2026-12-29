@@ -1,3 +1,5 @@
 .venv/
 .env
 omp_datagen/output/*
+omp_datagen/venv/
+__pycache__/
