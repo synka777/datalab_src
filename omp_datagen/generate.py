@@ -3,11 +3,12 @@
 
 Simule ~4 ans d'activité continue (saisonnalité, jours fériés, trêve de Noël, croissance),
 produit des extractions mensuelles telles qu'un middleware les déposerait (fichiers par
-table et par mois, mises à jour incluses).
+table et par mois, mises à jour incluses)
+et injecte des anomalies de qualité tracées dans output/_verite_terrain/.
 
 Usage :
     python3 generate.py                      # paramètres par défaut
-    python3 generate.py --orders 200 --start 2024-01-01 --out ./out
+    python3 generate.py --orders 200 --error-rate 0.05 --start 2024-01-01 --out ./out
 """
 import argparse
 import os
@@ -18,13 +19,14 @@ from collections import defaultdict
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from omp_gen.anomalies import Injector
 from omp_gen.config import Config, day_factor, days_of_month, month_end, month_iter   # noqa: E402
 from omp_gen.dims import Dims         
 from omp_gen.extras import gazole_index
 from omp_gen.facts import Facts       
 from omp_gen.schema import load_schema
 from omp_gen.values import Filler, format_value
-from omp_gen.writers import Writer
+from omp_gen.writers import FILE_ANOMALIES, Writer
 
 FACT_TABLES = ["ORTR", "OTTP", "VOYA", "SEQC", "TAXE", "TAXD", "OTSU"]
 DIM_TABLES = ["ACTI", "AGEN", "CLTS", "PROD", "PRST"]
@@ -50,14 +52,19 @@ def main():
     dims.build_initial()
     gazole_indexes = gazole_index(config, random_generator)
     facts = Facts(config, dims, filler, random_generator, gazole_indexes)
-    writer = Writer(config.out, schema, None, random_generator)
+    writer = Writer(config.out, schema, Injector(schema, random_generator, config.error_rate), random_generator)
     oracle_output_dir = os.path.join(config.out, "oracle_omp")
     months = list(month_iter(config.start, config.end))
+
+    for _ in range(config.file_error_count):
+        year, month = random_generator.choice(months[1:])
+        table_name = random_generator.choice(["ORTR", "VOYA", "SEQC", "TAXD", "OTTP"])
+        writer.planned_file_errors[(table_name, f"{table_name}_{year}{month:02d}.csv")] = random_generator.choice(FILE_ANOMALIES)
 
 
     init_tag = f"{config.start.year}{config.start.month:02d}{config.start.day:02d}"
     for table_name in DIM_TABLES:
-        writer.write_table(table_name, list(dims.rows.get(table_name, {}).values()), os.path.join(oracle_output_dir, table_name, f"{table_name}_INIT_{init_tag}.csv"), inject=False)
+        writer.write_table(table_name, list(dims.rows.get(table_name, {}).values()), os.path.join(oracle_output_dir, table_name, f"{table_name}_INIT_{init_tag}.csv"))
     dims.pop_changes()
 
     queue = defaultdict(list)          # (année, mois) -> commandes à (ré)extraire
@@ -107,13 +114,13 @@ def main():
         customer_invoice_headers, customer_invoice_lines = facts.close_invoices(year, month)
         batch["TAXE"] += customer_invoice_headers
         batch["TAXD"] += customer_invoice_lines
-        for table, row in side_facts_queue.pop((year, month), []):
-            batch[table].append(row)
+        api_rows = [row for _, row in side_facts_queue.pop((year, month), [])]
         month_tag = f"{year}{month:02d}"
         for table_name in FACT_TABLES:
-            writer.write_table(table_name, batch[table_name], os.path.join(oracle_output_dir, table_name, f"{table_name}_{month_tag}.csv"), inject=False)
+            writer.write_table(table_name, batch[table_name], os.path.join(oracle_output_dir, table_name, f"{table_name}_{month_tag}.csv"))
+        writer.write_api("VOYA_PB", api_rows, os.path.join(config.out, "api", "voya_pb", str(year), f"{month:02d}"))
         for table_name, changed_rows in dims.pop_changes().items():
-            writer.write_table(table_name, list(changed_rows.values()), os.path.join(oracle_output_dir, table_name, f"{table_name}_{month_tag}.csv"), inject=False)
+            writer.write_table(table_name, list(changed_rows.values()), os.path.join(oracle_output_dir, table_name, f"{table_name}_{month_tag}.csv"))
         print(f"{month_tag} : {sum(len(table_rows) for table_rows in batch.values()):6d} lignes faits | {time.time() - start_time:5.0f}s", flush=True)
 
     writer.close()
