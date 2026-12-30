@@ -3,7 +3,7 @@
 
 Simule ~4 ans d'activité continue (saisonnalité, jours fériés, trêve de Noël, croissance),
 produit des extractions mensuelles telles qu'un middleware les déposerait (fichiers par
-table et par mois, mises à jour incluses)
+table et par mois, mises à jour incluses), deux sources hors Oracle (API JSON et fichiers Excel)
 et injecte des anomalies de qualité tracées dans output/_verite_terrain/.
 
 Usage :
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from omp_gen.anomalies import Injector
 from omp_gen.config import Config, day_factor, days_of_month, month_end, month_iter   # noqa: E402
 from omp_gen.dims import Dims         
-from omp_gen.extras import gazole_index
+from omp_gen.extras import gazole_index, write_agences_xlsx, write_budget_xlsx, write_gazole_api  # noqa: E402
 from omp_gen.facts import Facts       
 from omp_gen.schema import load_schema
 from omp_gen.values import Filler, format_value
@@ -61,6 +61,9 @@ def main():
         table_name = random_generator.choice(["ORTR", "VOYA", "SEQC", "TAXD", "OTTP"])
         writer.planned_file_errors[(table_name, f"{table_name}_{year}{month:02d}.csv")] = random_generator.choice(FILE_ANOMALIES)
 
+    write_gazole_api(os.path.join(config.out, "api", "indice_gazole", "indice_gazole.json"), gazole_indexes)
+    write_agences_xlsx(os.path.join(config.out, "excel", "REF_AGENCES.xlsx"), random_generator)
+    write_budget_xlsx(os.path.join(config.out, "excel"), config, dims, random_generator)
 
     init_tag = f"{config.start.year}{config.start.month:02d}{config.start.day:02d}"
     for table_name in DIM_TABLES:
