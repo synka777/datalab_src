@@ -30,6 +30,7 @@ from omp_gen.writers import FILE_ANOMALIES, Writer
 
 FACT_TABLES = ["ORTR", "OTTP", "VOYA", "SEQC", "TAXE", "TAXD", "OTSU"]
 DIM_TABLES = ["ACTI", "AGEN", "CLTS", "PROD", "PRST"]
+VOYA_NEW_COL_FROM = (2026, 3)        # évolution de schéma : nouvelle colonne dans VOYA
 
 
 def main():
@@ -64,6 +65,8 @@ def main():
     write_gazole_api(os.path.join(config.out, "api", "indice_gazole", "indice_gazole.json"), gazole_indexes)
     write_agences_xlsx(os.path.join(config.out, "excel", "REF_AGENCES.xlsx"), random_generator)
     write_budget_xlsx(os.path.join(config.out, "excel"), config, dims, random_generator)
+    writer.schema_changes.append((f"{VOYA_NEW_COL_FROM[0]}-{VOYA_NEW_COL_FROM[1]:02d}-01", "VOYA", "AJOUT_COLONNE",
+                                  "nouvelle colonne CO2_REEL_KG (émissions réelles du voyage, kg) en fin de fichier"))
 
     init_tag = f"{config.start.year}{config.start.month:02d}{config.start.day:02d}"
     for table_name in DIM_TABLES:
@@ -120,7 +123,12 @@ def main():
         api_rows = [row for _, row in side_facts_queue.pop((year, month), [])]
         month_tag = f"{year}{month:02d}"
         for table_name in FACT_TABLES:
-            writer.write_table(table_name, batch[table_name], os.path.join(oracle_output_dir, table_name, f"{table_name}_{month_tag}.csv"))
+            extra_columns = None
+            if table_name == "VOYA" and (year, month) >= VOYA_NEW_COL_FROM:
+                for table_row in batch[table_name]:
+                    table_row["CO2_REEL_KG"] = int(table_row["KMS"] * 0.82) if isinstance(table_row.get("KMS"), int) and table_row.get("ETAT") == "R" else None
+                extra_columns = ["CO2_REEL_KG"]
+            writer.write_table(table_name, batch[table_name], os.path.join(oracle_output_dir, table_name, f"{table_name}_{month_tag}.csv"), extra_cols=extra_columns)
         writer.write_api("VOYA_PB", api_rows, os.path.join(config.out, "api", "voya_pb", str(year), f"{month:02d}"))
         for table_name, changed_rows in dims.pop_changes().items():
             writer.write_table(table_name, list(changed_rows.values()), os.path.join(oracle_output_dir, table_name, f"{table_name}_{month_tag}.csv"))
