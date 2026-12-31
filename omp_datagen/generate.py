@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Générateur de données FICTIVES au format OMP (projet BI SATM 2.0) - environ 1 M de lignes.
+"""Générateur de données FICTIVES au format OMP (projet BI SATM 2.0) - environ 5 M de lignes.
 
 Simule ~4 ans d'activité continue (saisonnalité, jours fériés, trêve de Noël, croissance),
 produit des extractions mensuelles telles qu'un middleware les déposerait (fichiers par

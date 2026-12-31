@@ -8,7 +8,7 @@ from datetime import date, timedelta
 class Config:
     start: date = date(2023, 1, 1)          # début de l'historique simulé
     end: date = date(2026, 11, 30)          # fin (dernière extraction)
-    orders_per_workday: float = 78.0       # volume moyen de commandes (OT) par jour ouvré "normal"
+    orders_per_workday: float = 580.0       # volume moyen de commandes (OT) par jour ouvré "normal"
     yearly_growth: float = 0.04             # croissance d'activité annuelle
     error_rate: float = 0.02                # part des lignes portant une anomalie injectée
     file_error_count: int = 12              # nb de fichiers volontairement "cassés" (structure)
